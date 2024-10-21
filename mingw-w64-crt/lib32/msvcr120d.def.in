@@ -2023,19 +2023,21 @@ fclose
 fdim
 fdimf
 ; fdiml ; Can't use long double functions from the CRT on x86
-feclearexcept
-fegetenv
-fegetexceptflag
-fegetround
-feholdexcept
+; Don't use the float env functions from msvcr120; fesetround doesn't seem to have
+; any effect on the FPU control word as required by other libmingwex math
+; feclearexcept
+; fegetenv
+; fegetexceptflag
+; fegetround
+; feholdexcept
+; feraiseexcept
+; fesetenv
+; fesetexceptflag
+; fesetround
+; fetestexcept
+; feupdateenv
 feof
-feraiseexcept
 ferror
-fesetenv
-fesetexceptflag
-fesetround
-fetestexcept
-feupdateenv
 fflush
 fgetc
 fgetpos
