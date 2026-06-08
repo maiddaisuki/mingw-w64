@@ -495,31 +495,8 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
 
 #else  /* __BUILD_WIDEAPI */
 
-  int len;
-
   if( (stream->precision >= 0) && (count > stream->precision) )
     count = stream->precision;
-
-  if( (stream->flags & PFORMAT_TO_FILE) && (stream->flags & PFORMAT_NOLIMIT) )
-  {
-    int __cdecl __ms_fwprintf(FILE *, const wchar_t *, ...);
-
-    if( stream->width > count )
-    {
-      if( (stream->flags & PFORMAT_LJUSTIFY) == 0 )
-        len = __ms_fwprintf( (FILE *)(stream->dest), L"%*.*S", stream->width, count, s );
-      else
-        len = __ms_fwprintf( (FILE *)(stream->dest), L"%-*.*S", stream->width, count, s );
-    }
-    else
-    {
-      len = __ms_fwprintf( (FILE *)(stream->dest), L"%.*S", count, s );
-    }
-    if( len > 0 )
-      stream->count += len;
-    stream->width = PFORMAT_IGNORE;
-    return;
-  }
 
   if( stream->width > count )
     stream->width -= count;
@@ -649,27 +626,6 @@ void __pformat_wputchars( const wchar_t *s, int count, __pformat_t *stream )
 
   if( (stream->precision >= 0) && (count > stream->precision) )
     count = stream->precision;
-
-  if( (stream->flags & PFORMAT_TO_FILE) && (stream->flags & PFORMAT_NOLIMIT) )
-  {
-    int __cdecl __ms_fwprintf(FILE *, const wchar_t *, ...);
-
-    if( stream->width > count )
-    {
-      if( (stream->flags & PFORMAT_LJUSTIFY) == 0 )
-        len = __ms_fwprintf( (FILE *)(stream->dest), L"%*.*s", stream->width, count, s );
-      else
-        len = __ms_fwprintf( (FILE *)(stream->dest), L"%-*.*s", stream->width, count, s );
-    }
-    else
-    {
-      len = __ms_fwprintf( (FILE *)(stream->dest), L"%.*s", count, s );
-    }
-    if( len > 0 )
-      stream->count += len;
-    stream->width = PFORMAT_IGNORE;
-    return;
-  }
 
   if( stream->width > count )
     stream->width -= count;
