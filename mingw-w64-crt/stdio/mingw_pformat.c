@@ -436,7 +436,6 @@ void __pformat_putc( int c, __pformat_t *stream )
 static
 void __pformat_putchars( const char *s, int count, __pformat_t *stream )
 {
-#ifndef __BUILD_WIDEAPI
   /* Handler for `%c' and (indirectly) `%s' conversion specifications.
    *
    * Transfer characters from the string buffer at `s', character by
@@ -480,33 +479,13 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
 
   /* Emit the data...
    */
+#ifndef __BUILD_WIDEAPI
   while( count-- )
     /*
      * copying the requisite number of characters from the input.
      */
     __pformat_putc( *s++, stream );
-
-  /* If we still haven't consumed the entire specified field width,
-   * we must be doing flush left justification; any residual width
-   * must be filled with blanks, to the right of the output value.
-   */
-  while( stream->width-- > 0 )
-    __pformat_putc( '\x20', stream );
-
 #else  /* __BUILD_WIDEAPI */
-
-  if( (stream->precision >= 0) && (count > stream->precision) )
-    count = stream->precision;
-
-  if( stream->width > count )
-    stream->width -= count;
-  else
-    stream->width = PFORMAT_IGNORE;
-
-  if( (stream->width > 0) && ((stream->flags & PFORMAT_LJUSTIFY) == 0) )
-    while( stream->width-- )
-      __pformat_putc( '\x20', stream );
-
   {
     /* mbrtowc */
     size_t l;
@@ -528,11 +507,14 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
       __pformat_putc((int)w[0], stream);
     }
   }
+#endif  /* __BUILD_WIDEAPI */
 
+  /* If we still haven't consumed the entire specified field width,
+   * we must be doing flush left justification; any residual width
+   * must be filled with blanks, to the right of the output value.
+   */
   while( stream->width-- > 0 )
     __pformat_putc( '\x20', stream );
-
-#endif  /* __BUILD_WIDEAPI */
 }
 
 static
@@ -561,7 +543,6 @@ void __pformat_puts( const char *s, __pformat_t *stream )
 static
 void __pformat_wputchars( const wchar_t *s, int count, __pformat_t *stream )
 {
-#ifndef __BUILD_WIDEAPI
   /* Handler for `%C'(`%lc') and `%S'(`%ls') conversion specifications;
    * (this is a wide character variant of `__pformat_putchars()').
    *
@@ -569,8 +550,6 @@ void __pformat_wputchars( const wchar_t *s, int count, __pformat_t *stream )
    * by byte, through `__pformat_putc()', to ensure that any specified
    * output quota is honoured.
    */
-  char buf[16];
-  mbstate_t state = {0};
   int len;
 
   if( (stream->precision >= 0) && (count > stream->precision) )
@@ -606,12 +585,24 @@ void __pformat_wputchars( const wchar_t *s, int count, __pformat_t *stream )
   /* Emit the data, converting each character from the wide
    * to the multibyte domain as we go...
    */
+#ifndef __BUILD_WIDEAPI
+  {
+  char buf[16];
+  mbstate_t state = {0};
   while( (count-- > 0) && ((len = wcrtomb( buf, *s++, &state )) > 0) )
   {
     char *p = buf;
     while( len-- > 0 )
       __pformat_putc( *p++, stream );
   }
+  }
+#else  /* __BUILD_WIDEAPI */
+  len = count;
+  while(len-- > 0)
+  {
+      __pformat_putc(*s++, stream);
+  }
+#endif  /* __BUILD_WIDEAPI */
 
   /* If we still haven't consumed the entire specified field width,
    * we must be doing flush left justification; any residual width
@@ -619,33 +610,6 @@ void __pformat_wputchars( const wchar_t *s, int count, __pformat_t *stream )
    */
   while( stream->width-- > 0 )
     __pformat_putc( '\x20', stream );
-
-#else  /* __BUILD_WIDEAPI */
-
-  int len;
-
-  if( (stream->precision >= 0) && (count > stream->precision) )
-    count = stream->precision;
-
-  if( stream->width > count )
-    stream->width -= count;
-  else
-    stream->width = PFORMAT_IGNORE;
-
-  if( (stream->width > 0) && ((stream->flags & PFORMAT_LJUSTIFY) == 0) )
-    while( stream->width-- )
-      __pformat_putc( '\x20', stream );
-
-  len = count;
-  while(len-- > 0)
-  {
-      __pformat_putc(*s++, stream);
-  }
-
-  while( stream->width-- > 0 )
-    __pformat_putc( '\x20', stream );
-
-#endif  /* __BUILD_WIDEAPI */
 }
 
 static
