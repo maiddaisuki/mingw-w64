@@ -489,22 +489,21 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
   {
     /* mbrtowc */
     size_t l;
-    wchar_t w[12], *p;
+    wchar_t w;
     while( count > 0 )
     {
       mbstate_t ps = {0};
       --count;
-      p = &w[0];
-      l = mbrtowc (p, s, strlen (s), &ps);
+      l = mbrtowc( &w, s, strlen (s), &ps );
       if (!l)
         break;
       if ((ssize_t)l < 0)
       {
         l = 1;
-        w[0] = (wchar_t) *s;
+        w = (wchar_t) *s;
       }
       s += l;
-      __pformat_putc((int)w[0], stream);
+      __pformat_putc( w, stream );
     }
   }
 #endif  /* __BUILD_WIDEAPI */
