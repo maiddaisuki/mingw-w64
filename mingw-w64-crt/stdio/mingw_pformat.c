@@ -491,18 +491,12 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
     size_t l;
     wchar_t w;
     mbstate_t ps = {0};
-    while( count > 0 )
+    while( count > 0 && (ssize_t)(l = mbrtowc( &w, s, count, &ps )) >= 0 )
     {
-      --count;
-      l = mbrtowc( &w, s, strlen (s), &ps );
-      if (!l)
-        break;
-      if ((ssize_t)l < 0)
-      {
-        l = 1;
-        w = (wchar_t) *s;
-      }
+      if (l == 0) /* indicates that the w is nul L'\0' wide char */
+        l = strlen(s) + 1; /* so in "s" is shift sequence followed by nul byte */
       s += l;
+      count -= l;
       __pformat_putc( w, stream );
     }
   }
