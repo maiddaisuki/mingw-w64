@@ -490,9 +490,9 @@ void __pformat_putchars( const char *s, int count, __pformat_t *stream )
     /* mbrtowc */
     size_t l;
     wchar_t w;
+    mbstate_t ps = {0};
     while( count > 0 )
     {
-      mbstate_t ps = {0};
       --count;
       l = mbrtowc( &w, s, strlen (s), &ps );
       if (!l)
