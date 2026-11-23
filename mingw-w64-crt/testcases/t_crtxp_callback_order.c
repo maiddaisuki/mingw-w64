@@ -39,6 +39,9 @@ static int dtor_called = 0;
 static int crtxpb_called = 0;
 
 /* .CRT$XPW is the last callback in msvc which has CRT stdio access */
+#ifndef DLL_BUILD
+__declspec(noreturn)
+#endif
 static void __cdecl crtxpw_callback(void)
 {
   puts(".CRT$XPW callback");
