@@ -41,7 +41,7 @@ static int crtxpb_called = 0;
 /* .CRT$XPW is the last callback in msvc which has CRT stdio access */
 static void __cdecl crtxpw_callback(void)
 {
-  puts(".CRT$XPY callback");
+  puts(".CRT$XPW callback");
   if (main_success == 1 &&
       atexit_main_called == 1 &&
 #ifndef _MSC_VER
@@ -263,7 +263,7 @@ int __stdcall DllMain(void *handle, unsigned long reason, void *reserved)
       _exit(1);
     }
   } else if (reason == 0 /*DLL_PROCESS_DETACH*/) {
-    puts("main: Checking if the .CRT$XPY callback would be called after all atexit callbacks...");
+    puts("main: Checking if the .CRT$XPW callback would be called after all atexit callbacks...");
     main_success = 1;
   }
   return 1;
@@ -308,9 +308,9 @@ int main(void)
   }
 #endif
 
-  puts("main: Checking if the .CRT$XPY callback would be called after all atexit callbacks...");
+  puts("main: Checking if the .CRT$XPW callback would be called after all atexit callbacks...");
   main_success = 1;
-  return 1; /* .CRT$XPY callback changes return code to 0 */
+  return 1; /* .CRT$XPW callback changes return code to 0 */
 }
 
 #endif
