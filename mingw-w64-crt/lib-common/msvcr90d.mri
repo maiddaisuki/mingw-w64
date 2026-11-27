@@ -2,5 +2,6 @@ CREATE libmsvcr90d.a
 ADDLIB libmsvcr90d_def.a
 ADDLIB libmsvcrt_common.a
 ADDLIB libmsvcr90_extra.a
+ADDMOD msvcr90d_manifest.o
 SAVE
 END

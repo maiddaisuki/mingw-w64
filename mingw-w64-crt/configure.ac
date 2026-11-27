@@ -40,6 +40,8 @@ AC_PROG_CPP
 AC_PROG_INSTALL
 AC_PROG_RANLIB
 AC_CHECK_TOOL([DLLTOOL], [dlltool], [:])
+AC_CHECK_TOOL([OBJCOPY], [objcopy], [:])
+AC_CHECK_TOOL([WINDRES], [windres], [:])
 AM_PROG_AR
 AM_PROG_AS
 dnl Remove this once automake fixes the bug where AS is not defined according to $host

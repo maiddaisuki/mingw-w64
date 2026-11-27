@@ -1,0 +1,4 @@
+#define CRT_NAME "Microsoft.VC80.CRT"
+#define CRT_MINVER "8.0.41204.256" /* the oldest version supported by Microsoft Visual C++ 2005 Redistributable */
+#define CRT_TOKEN "1fc8b3b9a1e18e3b"
+#include "crt-default-manifest.rc.in"

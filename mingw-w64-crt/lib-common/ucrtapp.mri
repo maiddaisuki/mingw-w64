@@ -2,5 +2,6 @@ CREATE libucrtapp.a
 ADDLIB libucrt_common.a
 ADDLIB libucrtapp_extra.a
 ADDLIB libc11_threads.a
+ADDMOD nocrt_manifest.o
 SAVE
 END

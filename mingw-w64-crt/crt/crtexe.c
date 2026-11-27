@@ -52,6 +52,13 @@ extern _PVFV __xp_a[];
 extern _PVFV __xp_z[];
 
 
+/* Every mingw-w64 CRT import library provides this symbol. It is either
+ * an empty symbol in .rdata section or the real symbol in .rsrc section
+ * which provides the default resource manifest for that CRT DLL library.
+ * GNU linker uses default manifest if application does not provide its own. */
+extern const char __mingw_crt_default_manifest[];
+static __attribute__((used)) const char *const include_mingw_crt_default_manifest = __mingw_crt_default_manifest;
+
 const int __defaultmatherr __attribute__((common)); /* tentative */
 
 /* TLS initialization hook.  */
