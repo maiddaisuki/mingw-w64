@@ -1,0 +1,4 @@
+#define CRT_NAME "Microsoft.VC90.CRT"
+#define CRT_MINVER "9.0.20718.0" /* the oldest version supported by Microsoft Visual C++ 2008 Redistributable */
+#define CRT_TOKEN "1fc8b3b9a1e18e3b"
+#include "crt-default-manifest.rc.in"

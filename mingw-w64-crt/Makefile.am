@@ -1608,6 +1608,9 @@ lib32/gcrt1.o: lib32/gcrt0.o
 lib32/gcrt2.o: lib32/gcrt0.o
 	$(AM_V_GEN)cp $< $@
 
+lib32/nocrt_manifest.o: misc/nocrt_manifest.c
+	$(AM_V_CC)$(COMPILE) $(CPPFLAGS32) -c $< -o $@
+
 lib32/%.o: crt/%.c
 	$(AM_V_CC)$(COMPILE) $(CPPFLAGS32) -c $< -o $@
 
@@ -1819,87 +1822,87 @@ lib32_libc11_threads_a_SOURCES = $(src_c11_threads)
 lib32_libc11_threads_a_CPPFLAGS=$(CPPFLAGS32) $(sysincludes)
 
 lib32_DATA += lib32/libcrtdll.a
-lib32/libcrtdll.a: lib32/crtdll.mri lib32/libcrtdll_def.a lib32/libmsvcrt_common.a lib32/libcrtdll_extra.a
+lib32/libcrtdll.a: lib32/crtdll.mri lib32/libcrtdll_def.a lib32/libmsvcrt_common.a lib32/libcrtdll_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcrt10.a
-lib32/libmsvcrt10.a: lib32/msvcrt10.mri lib32/libmsvcrt10_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt10_extra.a
+lib32/libmsvcrt10.a: lib32/msvcrt10.mri lib32/libmsvcrt10_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt10_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcrt20.a
-lib32/libmsvcrt20.a: lib32/msvcrt20.mri lib32/libmsvcrt20_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt20_extra.a
+lib32/libmsvcrt20.a: lib32/msvcrt20.mri lib32/libmsvcrt20_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt20_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcrt40.a
-lib32/libmsvcrt40.a: lib32/msvcrt40.mri lib32/libmsvcrt40_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt40_extra.a
+lib32/libmsvcrt40.a: lib32/msvcrt40.mri lib32/libmsvcrt40_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt40_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr40d.a
-lib32/libmsvcr40d.a: lib32/msvcr40d.mri lib32/libmsvcr40d_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt40_extra.a
+lib32/libmsvcr40d.a: lib32/msvcr40d.mri lib32/libmsvcr40d_def.a lib32/libmsvcrt_common.a lib32/libmsvcrt40_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcrtd.a
-lib32/libmsvcrtd.a: lib32/msvcrtd.mri lib32/libmsvcrtd_def.a lib32/libmsvcrt_common.a lib32/libmsvcrtd_extra.a
+lib32/libmsvcrtd.a: lib32/msvcrtd.mri lib32/libmsvcrtd_def.a lib32/libmsvcrt_common.a lib32/libmsvcrtd_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr70.a
-lib32/libmsvcr70.a: lib32/msvcr70.mri lib32/libmsvcr70_def.a lib32/libmsvcrt_common.a lib32/libmsvcr70_extra.a
+lib32/libmsvcr70.a: lib32/msvcr70.mri lib32/libmsvcr70_def.a lib32/libmsvcrt_common.a lib32/libmsvcr70_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr70d.a
-lib32/libmsvcr70d.a: lib32/msvcr70d.mri lib32/libmsvcr70d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr70_extra.a
+lib32/libmsvcr70d.a: lib32/msvcr70d.mri lib32/libmsvcr70d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr70_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr71.a
-lib32/libmsvcr71.a: lib32/msvcr71.mri lib32/libmsvcr71_def.a lib32/libmsvcrt_common.a lib32/libmsvcr71_extra.a
+lib32/libmsvcr71.a: lib32/msvcr71.mri lib32/libmsvcr71_def.a lib32/libmsvcrt_common.a lib32/libmsvcr71_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr71d.a
-lib32/libmsvcr71d.a: lib32/msvcr71d.mri lib32/libmsvcr71d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr71_extra.a
+lib32/libmsvcr71d.a: lib32/msvcr71d.mri lib32/libmsvcr71d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr71_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr80.a
-lib32/libmsvcr80.a: lib-common/msvcr80.mri lib32/libmsvcr80_def.a lib32/libmsvcrt_common.a lib32/libmsvcr80_extra.a
+lib32/libmsvcr80.a: lib-common/msvcr80.mri lib32/libmsvcr80_def.a lib32/libmsvcrt_common.a lib32/libmsvcr80_extra.a lib32/msvcr80_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr80d.a
-lib32/libmsvcr80d.a: lib-common/msvcr80d.mri lib32/libmsvcr80d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr80_extra.a
+lib32/libmsvcr80d.a: lib-common/msvcr80d.mri lib32/libmsvcr80d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr80_extra.a lib32/msvcr80d_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr90.a
-lib32/libmsvcr90.a: lib-common/msvcr90.mri lib32/libmsvcr90_def.a lib32/libmsvcrt_common.a lib32/libmsvcr90_extra.a
+lib32/libmsvcr90.a: lib-common/msvcr90.mri lib32/libmsvcr90_def.a lib32/libmsvcrt_common.a lib32/libmsvcr90_extra.a lib32/msvcr90_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr90d.a
-lib32/libmsvcr90d.a: lib-common/msvcr90d.mri lib32/libmsvcr90d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr90_extra.a
+lib32/libmsvcr90d.a: lib-common/msvcr90d.mri lib32/libmsvcr90d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr90_extra.a lib32/msvcr90d_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr100.a
-lib32/libmsvcr100.a: lib-common/msvcr100.mri lib32/libmsvcr100_def.a lib32/libmsvcrt_common.a lib32/libmsvcr100_extra.a
+lib32/libmsvcr100.a: lib-common/msvcr100.mri lib32/libmsvcr100_def.a lib32/libmsvcrt_common.a lib32/libmsvcr100_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr100d.a
-lib32/libmsvcr100d.a: lib-common/msvcr100d.mri lib32/libmsvcr100d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr100_extra.a
+lib32/libmsvcr100d.a: lib-common/msvcr100d.mri lib32/libmsvcr100d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr100_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr110.a
-lib32/libmsvcr110.a: lib-common/msvcr110.mri lib32/libmsvcr110_def.a lib32/libmsvcrt_common.a lib32/libmsvcr110_extra.a
+lib32/libmsvcr110.a: lib-common/msvcr110.mri lib32/libmsvcr110_def.a lib32/libmsvcrt_common.a lib32/libmsvcr110_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr110d.a
-lib32/libmsvcr110d.a: lib-common/msvcr110d.mri lib32/libmsvcr110d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr110_extra.a
+lib32/libmsvcr110d.a: lib-common/msvcr110d.mri lib32/libmsvcr110d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr110_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr120.a
-lib32/libmsvcr120.a: lib-common/msvcr120.mri lib32/libmsvcr120_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a
+lib32/libmsvcr120.a: lib-common/msvcr120.mri lib32/libmsvcr120_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr120d.a
-lib32/libmsvcr120d.a: lib-common/msvcr120d.mri lib32/libmsvcr120d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a
+lib32/libmsvcr120d.a: lib-common/msvcr120d.mri lib32/libmsvcr120d_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libmsvcr120_app.a
-lib32/libmsvcr120_app.a: lib-common/msvcr120_app.mri lib32/libmsvcr120_app_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a lib32/libmsvcr120_app_extra.a
+lib32/libmsvcr120_app.a: lib-common/msvcr120_app.mri lib32/libmsvcr120_app_def.a lib32/libmsvcrt_common.a lib32/libmsvcr120_extra.a lib32/libmsvcr120_app_extra.a lib32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib32_DATA += lib32/libucrt.a lib32/libucrtbase.a lib32/libucrtbased.a lib32/libucrtapp.a lib32/libucrt_vcruntime140.a
@@ -2032,6 +2035,9 @@ lib64/gcrt1.o: lib64/gcrt0.o
 	$(AM_V_GEN)cp $< $@
 lib64/gcrt2.o: lib64/gcrt0.o
 	$(AM_V_GEN)cp $< $@
+
+lib64/nocrt_manifest.o: misc/nocrt_manifest.c
+	$(AM_V_CC)$(COMPILE) $(CPPFLAGS64) -c $< -o $@
 
 lib64/%.o: crt/%.c
 	$(AM_V_CC)$(COMPILE) $(CPPFLAGS64) -c $< -o $@
@@ -2239,47 +2245,47 @@ lib64_libc11_threads_a_SOURCES = $(src_c11_threads)
 lib64_libc11_threads_a_CPPFLAGS=$(CPPFLAGS64) $(sysincludes)
 
 lib64_DATA += lib64/libmsvcr80.a
-lib64/libmsvcr80.a: lib-common/msvcr80.mri lib64/libmsvcr80_def.a lib64/libmsvcrt_common.a lib64/libmsvcr80_extra.a
+lib64/libmsvcr80.a: lib-common/msvcr80.mri lib64/libmsvcr80_def.a lib64/libmsvcrt_common.a lib64/libmsvcr80_extra.a lib64/msvcr80_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr80d.a
-lib64/libmsvcr80d.a: lib-common/msvcr80d.mri lib64/libmsvcr80d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr80_extra.a
+lib64/libmsvcr80d.a: lib-common/msvcr80d.mri lib64/libmsvcr80d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr80_extra.a lib64/msvcr80d_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr90.a
-lib64/libmsvcr90.a: lib-common/msvcr90.mri lib64/libmsvcr90_def.a lib64/libmsvcrt_common.a lib64/libmsvcr90_extra.a
+lib64/libmsvcr90.a: lib-common/msvcr90.mri lib64/libmsvcr90_def.a lib64/libmsvcrt_common.a lib64/libmsvcr90_extra.a lib64/msvcr90_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr90d.a
-lib64/libmsvcr90d.a: lib-common/msvcr90d.mri lib64/libmsvcr90d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr90_extra.a
+lib64/libmsvcr90d.a: lib-common/msvcr90d.mri lib64/libmsvcr90d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr90_extra.a lib64/msvcr90d_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr100.a
-lib64/libmsvcr100.a: lib-common/msvcr100.mri lib64/libmsvcr100_def.a lib64/libmsvcrt_common.a lib64/libmsvcr100_extra.a
+lib64/libmsvcr100.a: lib-common/msvcr100.mri lib64/libmsvcr100_def.a lib64/libmsvcrt_common.a lib64/libmsvcr100_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr100d.a
-lib64/libmsvcr100d.a: lib-common/msvcr100d.mri lib64/libmsvcr100d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr100_extra.a
+lib64/libmsvcr100d.a: lib-common/msvcr100d.mri lib64/libmsvcr100d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr100_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr110.a
-lib64/libmsvcr110.a: lib-common/msvcr110.mri lib64/libmsvcr110_def.a lib64/libmsvcrt_common.a lib64/libmsvcr110_extra.a
+lib64/libmsvcr110.a: lib-common/msvcr110.mri lib64/libmsvcr110_def.a lib64/libmsvcrt_common.a lib64/libmsvcr110_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr110d.a
-lib64/libmsvcr110d.a: lib-common/msvcr110d.mri lib64/libmsvcr110d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr110_extra.a
+lib64/libmsvcr110d.a: lib-common/msvcr110d.mri lib64/libmsvcr110d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr110_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr120.a
-lib64/libmsvcr120.a: lib-common/msvcr120.mri lib64/libmsvcr120_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a
+lib64/libmsvcr120.a: lib-common/msvcr120.mri lib64/libmsvcr120_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr120d.a
-lib64/libmsvcr120d.a: lib-common/msvcr120d.mri lib64/libmsvcr120d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a
+lib64/libmsvcr120d.a: lib-common/msvcr120d.mri lib64/libmsvcr120d_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libmsvcr120_app.a
-lib64/libmsvcr120_app.a: lib-common/msvcr120_app.mri lib64/libmsvcr120_app_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a lib64/libmsvcr120_app_extra.a
+lib64/libmsvcr120_app.a: lib-common/msvcr120_app.mri lib64/libmsvcr120_app_def.a lib64/libmsvcrt_common.a lib64/libmsvcr120_extra.a lib64/libmsvcr120_app_extra.a lib64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 lib64_DATA += lib64/libucrt.a lib64/libucrtbase.a lib64/libucrtbased.a lib64/libucrtapp.a lib64/libucrt_vcruntime140.a
@@ -2397,6 +2403,9 @@ libarm32/gcrt1.o: libarm32/gcrt0.o
 	$(AM_V_GEN)cp $< $@
 libarm32/gcrt2.o: libarm32/gcrt0.o
 	$(AM_V_GEN)cp $< $@
+
+libarm32/nocrt_manifest.o: misc/nocrt_manifest.c
+	$(AM_V_CC)$(COMPILE) $(CPPFLAGSARM32) -c $< -o $@
 
 libarm32/%.o: crt/%.c
 	$(AM_V_CC)$(COMPILE) $(CPPFLAGSARM32) -c $< -o $@
@@ -2598,23 +2607,23 @@ libarm32_libc11_threads_a_SOURCES = $(src_c11_threads)
 libarm32_libc11_threads_a_CPPFLAGS=$(CPPFLAGSARM32) $(sysincludes)
 
 libarm32_DATA += libarm32/libmsvcr110.a
-libarm32/libmsvcr110.a: lib-common/msvcr110.mri libarm32/libmsvcr110_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr110_extra.a
+libarm32/libmsvcr110.a: lib-common/msvcr110.mri libarm32/libmsvcr110_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr110_extra.a libarm32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 libarm32_DATA += libarm32/libmsvcr110d.a
-libarm32/libmsvcr110d.a: lib-common/msvcr110d.mri libarm32/libmsvcr110d_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr110_extra.a
+libarm32/libmsvcr110d.a: lib-common/msvcr110d.mri libarm32/libmsvcr110d_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr110_extra.a libarm32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 libarm32_DATA += libarm32/libmsvcr120.a
-libarm32/libmsvcr120.a: lib-common/msvcr120.mri libarm32/libmsvcr120_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_extra.a
+libarm32/libmsvcr120.a: lib-common/msvcr120.mri libarm32/libmsvcr120_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_extra.a libarm32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 libarm32_DATA += libarm32/libmsvcr120d.a
-libarm32/libmsvcr120d.a: lib-common/msvcr120d.mri libarm32/libmsvcr120d_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_extra.a
+libarm32/libmsvcr120d.a: lib-common/msvcr120d.mri libarm32/libmsvcr120d_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_extra.a libarm32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 libarm32_DATA += libarm32/libmsvcr120_app.a
-libarm32/libmsvcr120_app.a: lib-common/msvcr120_app.mri libarm32/libmsvcr120_app_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_app_extra.a
+libarm32/libmsvcr120_app.a: lib-common/msvcr120_app.mri libarm32/libmsvcr120_app_def.a libarm32/libmsvcrt_common.a libarm32/libmsvcr120_app_extra.a libarm32/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 
 libarm32_DATA += libarm32/libucrt.a libarm32/libucrtbase.a libarm32/libucrtbased.a libarm32/libucrtapp.a libarm32/libucrt_vcruntime140.a
@@ -2704,6 +2713,9 @@ libarm64/gcrt1.o: libarm64/gcrt0.o
 libarm64/gcrt2.o: libarm64/gcrt0.o
 	$(AM_V_GEN)cp $< $@
 
+libarm64/nocrt_manifest.o: misc/nocrt_manifest.c
+	$(AM_V_CC)$(COMPILE) $(CPPFLAGSARM64) -c $< -o $@
+
 libarm64/%.o: crt/%.c
 	$(AM_V_CC)$(COMPILE) $(CPPFLAGSARM64) -c $< -o $@
 
@@ -2728,7 +2740,7 @@ libarm64/libmsvcrt.a: libarm64/@MSVCRT_LIB@
 	$(AM_V_GEN)cp $< $@
 
 libarm64_DATA += libarm64/libmsvcrt-os.a
-libarm64/libmsvcrt-os.a: lib-common/msvcrt-os.mri libarm64/libmsvcrt_def.a libarm64/libmsvcrt_common.a libarm64/libmsvcrt_extra.a
+libarm64/libmsvcrt-os.a: lib-common/msvcrt-os.mri libarm64/libmsvcrt_def.a libarm64/libmsvcrt_common.a libarm64/libmsvcrt_extra.a libarm64/nocrt_manifest.o
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 endif
 
@@ -4619,12 +4631,12 @@ endif
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
 
-lib32/libucrtbase.a lib64/libucrtbase.a libarm32/libucrtbase.a libarm64/libucrtbase.a: %/libucrtbase.a: lib-common/ucrtbase.mri %/libucrtbase_def.a %/libucrt_extra.a %/libc11_threads.a
+lib32/libucrtbase.a lib64/libucrtbase.a libarm32/libucrtbase.a libarm64/libucrtbase.a: %/libucrtbase.a: lib-common/ucrtbase.mri %/libucrtbase_def.a %/libucrt_extra.a %/libc11_threads.a %/nocrt_manifest.o
 	$(AM_V_at)rm -f $@
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
 
-lib32/libucrtbased.a lib64/libucrtbased.a libarm32/libucrtbased.a libarm64/libucrtbased.a: %/libucrtbased.a: lib-common/ucrtbased.mri %/libucrtbased_def.a %/libucrt_extra.a %/libc11_threads.a
+lib32/libucrtbased.a lib64/libucrtbased.a libarm32/libucrtbased.a libarm64/libucrtbased.a: %/libucrtbased.a: lib-common/ucrtbased.mri %/libucrtbased_def.a %/libucrt_extra.a %/libc11_threads.a %/nocrt_manifest.o
 	$(AM_V_at)rm -f $@
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
@@ -4639,21 +4651,21 @@ lib32/libucrtbased.a lib64/libucrtbased.a libarm32/libucrtbased.a libarm64/libuc
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
 
-%/libucrt.a: lib-common/ucrt.mri %/libucrt_common.a %/libapi-ms-win-crt-private-l1-1-0.a %/libc11_threads.a
+%/libucrt.a: lib-common/ucrt.mri %/libucrt_common.a %/libapi-ms-win-crt-private-l1-1-0.a %/libc11_threads.a %/nocrt_manifest.o
 	$(AM_V_at)rm -f $@
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
 
 # The same as libucrt.a above, but without the -private lib and with some more
 # statically linked functions.
-%/libucrtapp.a: lib-common/ucrtapp.mri %/libucrt_common.a %/libucrtapp_extra.a %/libc11_threads.a
+%/libucrtapp.a: lib-common/ucrtapp.mri %/libucrt_common.a %/libucrtapp_extra.a %/libc11_threads.a %/nocrt_manifest.o
 	$(AM_V_at)rm -f $@
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
 	$(AM_V_at)$(RANLIB) $@
 
 # The same as libucrt.a above, but without the -private lib and with vcruntime140 + vcruntime140_threads lib (for non-arm32)
-libarm32/libucrt_vcruntime140.a: %/libucrt_vcruntime140.a: libarm32/ucrt_vcruntime140.mri %/libucrt_common.a %/libvcruntime140.a %/libc11_threads.a
-lib32/libucrt_vcruntime140.a lib64/libucrt_vcruntime140.a libarm64/libucrt_vcruntime140.a: %/libucrt_vcruntime140.a: lib-common/ucrt_vcruntime140.mri %/libucrt_common.a %/libvcruntime140.a %/libvcruntime140_threads.a
+libarm32/libucrt_vcruntime140.a: %/libucrt_vcruntime140.a: libarm32/ucrt_vcruntime140.mri %/libucrt_common.a %/libvcruntime140.a %/libc11_threads.a %/nocrt_manifest.o
+lib32/libucrt_vcruntime140.a lib64/libucrt_vcruntime140.a libarm64/libucrt_vcruntime140.a: %/libucrt_vcruntime140.a: lib-common/ucrt_vcruntime140.mri %/libucrt_common.a %/libvcruntime140.a %/libvcruntime140_threads.a %/nocrt_manifest.o
 %/libucrt_vcruntime140.a:
 	$(AM_V_at)rm -f $@
 	$(AM_V_GEN)cd $(dir $@) && $(AR) -M < $(abspath $<)
@@ -4688,6 +4700,31 @@ libarm64/%.gen.def: lib-common/%.def.in
 
 libarm64/%.arm64ec.def: lib-common/%.def.in
 	$(AM_V_GEN)$(MKDIR_P) $(@D) && $(CPP) -x c $(CPPFLAGSARM64EC) $< -Wp,-w -P -I$(top_srcdir)/def-include | sed -E 's/^([^ ]+)@[0-9]+( |\r?$$)/\1\2/' > $@
+
+if OBJCOPY_HAS_ADD_SYMBOL
+
+lib32/%_manifest.o: lib-common/%_manifest.rc
+	$(WINDRES) --target=pe-i386 --input-format=rc --output-format=coff -i $< -o $@
+	$(OBJCOPY) --add-symbol ___mingw_crt_default_manifest=.rsrc:0 $@
+
+lib64/%_manifest.o: lib-common/%_manifest.rc
+	$(WINDRES) --target=pe-x86-64 --input-format=rc --output-format=coff -i $< -o $@
+	$(OBJCOPY) --add-symbol __mingw_crt_default_manifest=.rsrc:0 $@
+
+else !OBJCOPY_HAS_ADD_SYMBOL
+
+# If the toolchain does not support "objcopy --add-symbol" then do not generate
+# any manifest and provide just dummy symbol. Currently only binutils support it.
+# It means that the generated binaries linked with the requested import library
+# would not run on Windows systems. But at least allow to compile mingw-w64-crt.
+
+lib32/%_manifest.o: lib32/nocrt_manifest.o
+	$(AM_V_GEN)cp $< $@
+
+lib64/%_manifest.o: lib64/nocrt_manifest.o
+	$(AM_V_GEN)cp $< $@
+
+endif !OBJCOPY_HAS_ADD_SYMBOL
 
 # Don't compile these, but install as is:
 #

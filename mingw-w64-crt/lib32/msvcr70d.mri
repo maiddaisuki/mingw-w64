@@ -2,5 +2,6 @@ CREATE libmsvcr70d.a
 ADDLIB libmsvcr70d_def.a
 ADDLIB libmsvcrt_common.a
 ADDLIB libmsvcr70_extra.a
+ADDMOD nocrt_manifest.o
 SAVE
 END
