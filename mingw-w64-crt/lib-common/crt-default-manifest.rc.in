@@ -1,0 +1,27 @@
+/* Zero-language manifest is default manifest for GNU LD.
+ * It is assumed to be provided by Cygwin/MinGW build system.
+ * GNU LD ignores zero-language default manifest if the
+ * non-zero-language manifest is also provided. */
+LANGUAGE 0, 0
+
+#ifndef CRT_ARCH
+ #if defined(__i386__)
+  #define CRT_ARCH "x86"
+ #elif defined(__x86_64__)
+  #define CRT_ARCH "amd64"
+ #else
+  #error Unrecognized architecture
+ #endif
+#endif
+
+1 /*CREATEPROCESS_MANIFEST_RESOURCE_ID*/ 24 /*RT_MANIFEST*/
+BEGIN
+  "<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?>"
+  "<assembly xmlns=""urn:schemas-microsoft-com:asm.v1"" manifestVersion=""1.0"">"
+    "<dependency>"
+      "<dependentAssembly>"
+        "<assemblyIdentity type=""win32"" name=""" CRT_NAME """ version=""" CRT_MINVER """ processorArchitecture=""" CRT_ARCH """ publicKeyToken=""" CRT_TOKEN """/>"
+      "</dependentAssembly>"
+    "</dependency>"
+  "</assembly>"
+END
