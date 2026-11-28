@@ -957,6 +957,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr80' CXXFLAGS='-mcrtdll=msvcr80' LDFLAGS='-static -mcrtdll=msvcr80' TESTS=
+      - name: Run testcases for msvcr80.dll
+        if:  matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x86.EXE -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x64.EXE -o vcredist.exe
+          fi
+          ./vcredist.exe -q
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr80' CXXFLAGS='-mcrtdll=msvcr80' LDFLAGS='-static -mcrtdll=msvcr80' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr90.dll
         if: matrix.crt == 'msvcrt'
         run: |
@@ -964,6 +977,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr90' CXXFLAGS='-mcrtdll=msvcr90' LDFLAGS='-static -mcrtdll=msvcr90' TESTS=
+      - name: Run testcases for msvcr90.dll
+        if: matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/5/d/8/5d8c65cb-c849-4025-8e95-c3966cafd8ae/vcredist_x86.exe -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/5/d/8/5d8c65cb-c849-4025-8e95-c3966cafd8ae/vcredist_x64.exe -o vcredist.exe
+          fi
+          ./vcredist.exe //q
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr90' CXXFLAGS='-mcrtdll=msvcr90' LDFLAGS='-static -mcrtdll=msvcr90' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr100.dll
         if: matrix.crt == 'msvcrt'
         run: |
