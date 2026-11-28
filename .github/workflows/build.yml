@@ -686,6 +686,48 @@ jobs:
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
           make -j$(nproc) check -k -O --no-print-directory || { cat testcases/test-suite.log; exit 1; }
+      - name: Build mingw-w64-crt testcases for msvcr80.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x800' LDFLAGS='-static -lmsvcr80' TESTS=
+      - name: Build mingw-w64-crt testcases for msvcr90.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x900' LDFLAGS='-static -lmsvcr90' TESTS=
+      - name: Build mingw-w64-crt testcases for msvcr100.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xA00' LDFLAGS='-static -lmsvcr100' TESTS=
+      - name: Build mingw-w64-crt testcases for msvcr110.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64' || matrix.arch == 'armv7') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xB00' LDFLAGS='-static -lmsvcr110' TESTS=
+      - name: Build mingw-w64-crt testcases for msvcr120.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64' || matrix.arch == 'armv7') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120' TESTS=
+      - name: Build mingw-w64-crt testcases for msvcr120_app.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64' || matrix.arch == 'armv7') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120_app' TESTS=
       - name: Build mingw-w64-crt testcases for ucrtapp
         if: matrix.crt == 'ucrt'
         run: |
