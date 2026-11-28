@@ -693,6 +693,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x800' LDFLAGS='-static -lmsvcr80' TESTS=
+      - name: Run mingw-w64-crt testcases for msvcr80.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x86.EXE -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x64.EXE -o vcredist.exe
+          fi
+          ./vcredist.exe -q
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x800' LDFLAGS='-static -lmsvcr80' || { cat testcases/test-suite.log; exit 1; }
       - name: Build mingw-w64-crt testcases for msvcr90.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
         run: |
@@ -700,6 +713,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x900' LDFLAGS='-static -lmsvcr90' TESTS=
+      - name: Run mingw-w64-crt testcases for msvcr90.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/5/d/8/5d8c65cb-c849-4025-8e95-c3966cafd8ae/vcredist_x86.exe -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/5/d/8/5d8c65cb-c849-4025-8e95-c3966cafd8ae/vcredist_x64.exe -o vcredist.exe
+          fi
+          ./vcredist.exe //q
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x900' LDFLAGS='-static -lmsvcr90' || { cat testcases/test-suite.log; exit 1; }
       - name: Build mingw-w64-crt testcases for msvcr100.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
         run: |
