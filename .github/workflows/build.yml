@@ -686,6 +686,84 @@ jobs:
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
           make -j$(nproc) check -k -O --no-print-directory || { cat testcases/test-suite.log; exit 1; }
+      - name: Build and run mingw-w64-crt testcases for crtdll.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__CRTDLL__' LDFLAGS='-static -lcrtdll' TESTS=
+          # crtdll.dll since Windows 11 26200.8116 is broken and cannot be used https://sourceforge.net/p/mingw-w64/bugs/1021/
+          # So revert to the old original Windows 11 RTM version of crtdll.dll from WinSxS cache
+          # In case the original crtdll.dll is not in WinSxS cache anymore, we can download it from msdl.microsoft.com
+          #   curl -L https://msdl.microsoft.com/download/symbols/crtdll.dll/30C91E2D27000/crtdll.dll -o testcases/crtdll.dll
+          cp -a "C:\Windows\WinSxS\x86_microsoft-windows-crtdll_31bf3856ad364e35_10.0.26100.1_none_82a9fe5e3ade4a14\crtdll.dll" testcases/
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__CRTDLL__' LDFLAGS='-static -lcrtdll' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/crtdll.dll
+      - name: Build and run mingw-w64-crt testcases for msvcrt10.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x100' LDFLAGS='-static -lmsvcrt10' TESTS=
+          curl -L https://archive.org/download/ms-vc110-pro-nt/MSVCNT.ISO/MSVCNT/BIN/MSVCRT10.DLL -o testcases/msvcrt10.dll
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x100' LDFLAGS='-static -lmsvcrt10' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcrt10.dll
+      - name: Build and run mingw-w64-crt testcases for msvcrt20.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x200' LDFLAGS='-static -lmsvcrt20' TESTS=
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x200' LDFLAGS='-static -lmsvcrt20' || { cat testcases/test-suite.log; exit 1; }
+      - name: Build and run mingw-w64-crt testcases for msvcrt40.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x400' LDFLAGS='-static -lmsvcrt40' TESTS=
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x400' LDFLAGS='-static -lmsvcrt40' || { cat testcases/test-suite.log; exit 1; }
+      - name: Build mingw-w64-crt testcases for msvcr70.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x700' LDFLAGS='-static -lmsvcr70' TESTS=
+      - name: Run mingw-w64-crt testcases for msvcr70.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          curl -L https://msdl.microsoft.com/download/symbols/msvcr70.dll/3C36E57454000/msvcr70.dll -o testcases/msvcr70.dll
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x700' LDFLAGS='-static -lmsvcr70' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcr70.dll
+      - name: Build mingw-w64-crt testcases for msvcr71.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x701' LDFLAGS='-static -lmsvcr71' TESTS=
+      - name: Run mingw-w64-crt testcases for msvcr71.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          curl -L https://msdl.microsoft.com/download/symbols/msvcr71.dll/3E561EAC56000/msvcr71.dll -o testcases/msvcr71.dll
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x701' LDFLAGS='-static -lmsvcr71' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcr71.dll
       - name: Build mingw-w64-crt testcases for msvcr80.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
         run: |
