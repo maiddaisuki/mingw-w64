@@ -817,7 +817,7 @@ jobs:
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory LDFLAGS='-static -mcrtdll=ucrtapp' TESTS=
           make -j$(nproc) check -k -O --no-print-directory LDFLAGS='-static -mcrtdll=ucrtapp' || { cat testcases/test-suite.log; exit 1; }
-      - name: Run testcases for ucrt_vcruntime140
+      - name: Build and run testcases for ucrt_vcruntime140
         if: matrix.crt == 'ucrt'
         run: |
           export PATH=/gcc-mingw/bin:$PATH
