@@ -925,6 +925,14 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr70' CXXFLAGS='-mcrtdll=msvcr70' LDFLAGS='-static -mcrtdll=msvcr70' TESTS=
+      - name: Run testcases for msvcr70.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          curl -L https://msdl.microsoft.com/download/symbols/msvcr70.dll/3C36E57454000/msvcr70.dll -o testcases/msvcr70.dll
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr70' CXXFLAGS='-mcrtdll=msvcr70' LDFLAGS='-static -mcrtdll=msvcr70' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcr70.dll
       - name: Build testcases for msvcr71.dll
         if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
         run: |
@@ -932,6 +940,14 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr71' CXXFLAGS='-mcrtdll=msvcr71' LDFLAGS='-static -mcrtdll=msvcr71' TESTS=
+      - name: Run testcases for msvcr71.dll
+        if: matrix.arch == 'i686' && matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          curl -L https://msdl.microsoft.com/download/symbols/msvcr71.dll/3E561EAC56000/msvcr71.dll -o testcases/msvcr71.dll
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr71' CXXFLAGS='-mcrtdll=msvcr71' LDFLAGS='-static -mcrtdll=msvcr71' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcr71.dll
       - name: Build testcases for msvcr80.dll
         if: matrix.crt == 'msvcrt'
         run: |
