@@ -896,6 +896,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr100' CXXFLAGS='-mcrtdll=msvcr100' LDFLAGS='-static -mcrtdll=msvcr100' TESTS=
+      - name: Run testcases for msvcr100.dll
+        if: matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/1/6/5/165255e7-1014-4d0a-b094-b6a430a6bffc/vcredist_x86.exe -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/1/6/5/165255e7-1014-4d0a-b094-b6a430a6bffc/vcredist_x64.exe -o vcredist.exe
+          fi
+          ./vcredist.exe -q -norestart
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr100' CXXFLAGS='-mcrtdll=msvcr100' LDFLAGS='-static -mcrtdll=msvcr100' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr110.dll
         if: matrix.crt == 'msvcrt'
         run: |
@@ -903,6 +916,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr110' CXXFLAGS='-mcrtdll=msvcr110' LDFLAGS='-static -mcrtdll=msvcr110' TESTS=
+      - name: Run testcases for msvcr110.dll
+        if: matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.microsoft.com/download/1/6/b/16b06f60-3b20-4ff2-b699-5e9b7962f9ae/VSU_4/vcredist_x86.exe -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.microsoft.com/download/1/6/b/16b06f60-3b20-4ff2-b699-5e9b7962f9ae/VSU_4/vcredist_x64.exe -o vcredist.exe
+          fi
+          ./vcredist.exe -q -norestart
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr110' CXXFLAGS='-mcrtdll=msvcr110' LDFLAGS='-static -mcrtdll=msvcr110' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr120.dll
         if: matrix.crt == 'msvcrt'
         run: |
@@ -910,6 +936,19 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120' CXXFLAGS='-mcrtdll=msvcr120' LDFLAGS='-static -mcrtdll=msvcr120' TESTS=
+      - name: Run testcases for msvcr120.dll
+        if: matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              curl -L https://download.visualstudio.microsoft.com/download/pr/10912113/5da66ddebb0ad32ebd4b922fd82e8e25/vcredist_x86.exe -o vcredist.exe
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              curl -L https://download.visualstudio.microsoft.com/download/pr/10912041/cee5d6bca2ddbcd039da727bf4acb48a/vcredist_x64.exe -o vcredist.exe
+          fi
+          ./vcredist.exe -q -norestart
+          rm -f vcredist.exe
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120' CXXFLAGS='-mcrtdll=msvcr120' LDFLAGS='-static -mcrtdll=msvcr120' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr120_app.dll
         if: matrix.crt == 'msvcrt'
         run: |
@@ -917,6 +956,24 @@ jobs:
           cd mingw-w64-crt/build
           make -j$(nproc) -C testcases clean
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120_app' CXXFLAGS='-mcrtdll=msvcr120_app' LDFLAGS='-static -mcrtdll=msvcr120_app' TESTS=
+      - name: Run testcases for msvcr120_app.dll
+        if: matrix.crt == 'msvcrt'
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          curl -L https://download.microsoft.com/download/5/F/0/5F0F8404-9329-44A9-8176-ED6F7F746F25/VCLibs_Redist_Packages.zip -o VCLibs_Redist_Packages.zip
+          if [ "${{matrix.arch}}" = "i686" ]; then
+              unzip -q VCLibs_Redist_Packages.zip VCLibs_Redist_Packages/Microsoft.VCLibs.120.00_12.0.21005.1_x86__8wekyb3d8bbwe.appx
+              mv VCLibs_Redist_Packages/Microsoft.VCLibs.120.00_12.0.21005.1_x86__8wekyb3d8bbwe.appx Microsoft.VCLibs.zip
+          elif [ "${{matrix.arch}}" = "x86_64" ]; then
+              unzip -q VCLibs_Redist_Packages.zip VCLibs_Redist_Packages/Microsoft.VCLibs.120.00_12.0.21005.1_x64__8wekyb3d8bbwe.appx
+              mv VCLibs_Redist_Packages/Microsoft.VCLibs.120.00_12.0.21005.1_x64__8wekyb3d8bbwe.appx Microsoft.VCLibs.zip
+          fi
+          unzip -q Microsoft.VCLibs.zip msvcr120_app.dll -d testcases/
+          rmdir VCLibs_Redist_Packages
+          rm -f VCLibs_Redist_Packages.zip Microsoft.VCLibs.zip
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120_app' CXXFLAGS='-mcrtdll=msvcr120_app' LDFLAGS='-static -mcrtdll=msvcr120_app' || { cat testcases/test-suite.log; exit 1; }
+          rm -f testcases/msvcr120_app.dll
       - name: Build and run testcases for ucrtapp
         if: matrix.crt == 'ucrt'
         run: |
