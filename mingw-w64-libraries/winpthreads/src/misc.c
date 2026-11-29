@@ -27,9 +27,24 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#if WINPTHREADS_WINNT <= WINPTHREADS_WINNT_WIN10
+#if WINPTHREADS_WINNT <= WINPTHREADS_WINNT_WIN10 || WINPTHREADS_WIN9X
 #define RUNTIME_CHECKS
 #endif
+
+/**
+ * Function type corrsponding to `CreateEventW`.
+ */
+typedef HANDLE (WINAPI *FuncCreateEventW) (LPSECURITY_ATTRIBUTES, BOOL, BOOL, LPCWSTR);
+
+/**
+ * Function type corrsponding to `CreateMutexW`.
+ */
+typedef HANDLE (WINAPI *FuncCreateMutexW) (LPSECURITY_ATTRIBUTES, BOOL, LPCWSTR);
+
+/**
+ * Function type corrsponding to `CreateSemaphoreW`.
+ */
+typedef HANDLE (WINAPI *FuncCreateSemaphoreW) (LPSECURITY_ATTRIBUTES, LONG, LONG, LPCWSTR);
 
 /**
  * Function type corresponding to `GetHandleInformation`.
@@ -66,6 +81,26 @@ typedef VOID (WINAPI *FuncWakeByAddress) (VOID *);
  */
 typedef HRESULT (WINAPI *FuncSetThreadDescription) (HANDLE, PCWSTR);
 
+#if WINPTHREADS_WIN9X
+/**
+ * Replacement for `CreateEventW` for Win9x;
+ * a simple wrapper around `CreateEventA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateEventW (LPSECURITY_ATTRIBUTES, BOOL, BOOL, LPCWSTR);
+
+/**
+ * Replacement for `CreateMutexW` for Win9x;
+ * a simple wrapper around `CreateMutexA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateMutexW (LPSECURITY_ATTRIBUTES, BOOL, LPCWSTR);
+
+/**
+ * Replacement for `CreateSemaphoreW` for Win9x;
+ * a simple wrapper around `CreateSemaphoreA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateSemaphoreW (LPSECURITY_ATTRIBUTES, LONG, LONG, LPCWSTR);
+#endif
+
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
 /**
  * Replacement for `GetHandleInformation`;
@@ -82,19 +117,19 @@ static BOOL WINAPI WinpthreadsGetHandleInformation (HANDLE handle, LPDWORD flags
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
 /**
  * Replacement for `CreateEventExW`;
- * a simple wrapper around `CreateEventA`.
+ * a simple wrapper around `CreateEventW`.
  */
 static HANDLE WINAPI WinpthreadsCreateEventExW (LPSECURITY_ATTRIBUTES, LPCWSTR, DWORD, DWORD);
 
 /**
  * Replacement for `CreateMutexExW`;
- * a simple wrapper around `CreateMutexA`.
+ * a simple wrapper around `CreateMutexW`.
  */
 static HANDLE WINAPI WinpthreadsCreateMutexExW (LPSECURITY_ATTRIBUTES, LPCWSTR, DWORD, DWORD);
 
 /**
  * Replacement for `CreateSemaphoreExW`;
- * a simple wrapper around `CreateSemaphoreA`.
+ * a simple wrapper around `CreateSemaphoreW`.
  */
 static HANDLE WINAPI WinpthreadsCreateSemaphoreExW (LPSECURITY_ATTRIBUTES, LONG, LONG, LPCWSTR, DWORD, DWORD);
 #endif
@@ -116,6 +151,23 @@ static HRESULT WINAPI WinpthreadsSetThreadDescription (HANDLE handle, PCWSTR des
  * Functions which are looked up at runtime.
  */
 static struct {
+#if WINPTHREADS_WIN9X
+  /**
+   * The Unicode APIs such as `CreateMutexW` are available on Win9x, but always
+   * fail `ERROR_CALL_NOT_IMPLEMENTED`; Win9x only supports ANSI APIs.
+   *
+   * In order to support Win9x, we use wrappers which provide the same
+   * interface as Unicode versions, but call ANSI versions underneath.
+   *
+   * NOTE: currently, we do not use named objects, and so `NULL` is always
+   *  passed for the `name` argument; if we ever start using named objects,
+   *  these wrappers will be responsible for string conversion from Unicode
+   *  to ANSI.
+   */
+  FuncCreateEventW PtrCreateEventW;
+  FuncCreateMutexW PtrCreateMutexW;
+  FuncCreateSemaphoreW PtrCreateSemaphoreW;
+#endif
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
   /**
    * Function `GetHandleInformation` is available since Windows NT 3.5.
@@ -152,12 +204,23 @@ static struct {
   FuncSetThreadDescription PtrSetThreadDescription;
 #endif
 } WinpthreadsApi = {
+#if WINPTHREADS_WIN9X
+  .PtrCreateEventW     = CreateEventW,
+  .PtrCreateMutexW     = CreateMutexW,
+  .PtrCreateSemaphoreW = CreateSemaphoreW,
+#endif
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
   .PtrCreateEventExW     = WinpthreadsCreateEventExW,
   .PtrCreateMutexExW     = WinpthreadsCreateMutexExW,
   .PtrCreateSemaphoreExW = WinpthreadsCreateSemaphoreExW,
 #endif
 };
+
+#if WINPTHREADS_WIN9X
+#define CreateEventW     WinpthreadsApi.PtrCreateEventW
+#define CreateMutexW     WinpthreadsApi.PtrCreateMutexW
+#define CreateSemaphoreW WinpthreadsApi.PtrCreateSemaphoreW
+#endif
 
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
 #define GetHandleInformation WinpthreadsApi.PtrGetHandleInformation
@@ -180,26 +243,40 @@ static struct {
 #endif
 #endif /* RUNTIME_CHECKS */
 
+#if WINPTHREADS_WIN9X
+static HANDLE WINAPI WinpthreadsCreateEventW (LPSECURITY_ATTRIBUTES securityAttributes, BOOL manualReset, BOOL initialSet, LPCWSTR name) {
+  return CreateEventA (securityAttributes, manualReset, initialSet, NULL);
+  UNREFERENCED_PARAMETER (name);
+}
+
+static HANDLE WINAPI WinpthreadsCreateMutexW (LPSECURITY_ATTRIBUTES securityAttributes, BOOL initialOwner, LPCWSTR name) {
+  return CreateMutexA (securityAttributes, initialOwner, NULL);
+  UNREFERENCED_PARAMETER (name);
+}
+
+static HANDLE WINAPI WinpthreadsCreateSemaphoreW (LPSECURITY_ATTRIBUTES securityAttributes, LONG initialCount, LONG maximumCount, LPCWSTR name) {
+  return CreateSemaphoreA (securityAttributes, initialCount, maximumCount, NULL);
+  UNREFERENCED_PARAMETER (name);
+}
+#endif
+
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
 static HANDLE WINAPI WinpthreadsCreateEventExW (LPSECURITY_ATTRIBUTES securityAttributes, LPCWSTR name, DWORD flags, DWORD desiredAccess) {
   BOOL manualReset = !!(flags & CREATE_EVENT_MANUAL_RESET);
   BOOL initialSet  = !!(flags & CREATE_EVENT_INITIAL_SET);
-  return CreateEventA (securityAttributes, manualReset, initialSet, NULL);
-  UNREFERENCED_PARAMETER (name);
+  return CreateEventW (securityAttributes, manualReset, initialSet, name);
   UNREFERENCED_PARAMETER (desiredAccess);
 }
 
 static HANDLE WINAPI WinpthreadsCreateMutexExW (LPSECURITY_ATTRIBUTES securityAttributes, LPCWSTR name, DWORD flags, DWORD desiredAccess) {
   BOOL initialOwner = !!(flags & CREATE_MUTEX_INITIAL_OWNER);
-  return CreateMutexA (securityAttributes, initialOwner, NULL);
-  UNREFERENCED_PARAMETER (name);
+  return CreateMutexW (securityAttributes, initialOwner, name);
   UNREFERENCED_PARAMETER (desiredAccess);
 }
 
 static HANDLE WINAPI WinpthreadsCreateSemaphoreExW (LPSECURITY_ATTRIBUTES securityAttributes, LONG initialCount, LONG maximumCount, LPCWSTR name, DWORD flags, DWORD desiredAccess) {
-  return CreateSemaphoreA (securityAttributes, initialCount, maximumCount, NULL);
+  return CreateSemaphoreW (securityAttributes, initialCount, maximumCount, name);
   UNREFERENCED_PARAMETER (flags);
-  UNREFERENCED_PARAMETER (name);
   UNREFERENCED_PARAMETER (desiredAccess);
 }
 #endif
@@ -427,6 +504,14 @@ static void winpthreads_init (void)
 #endif
   }
 
+#if WINPTHREADS_WIN9X
+  if (WinpthreadsImpl.Platform == VER_PLATFORM_WIN32_WINDOWS) {
+    WinpthreadsApi.PtrCreateEventW     = WinpthreadsCreateEventW;
+    WinpthreadsApi.PtrCreateMutexW     = WinpthreadsCreateMutexW;
+    WinpthreadsApi.PtrCreateSemaphoreW = WinpthreadsCreateSemaphoreW;
+  }
+#endif
+
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
   if (ptrGetHandleInformation != NULL) {
     WinpthreadsApi.PtrGetHandleInformation = ptrGetHandleInformation;
@@ -558,46 +643,16 @@ unsigned winpthreads_features (void) {
 
 void *winpthreads_create_event (int flags) {
   DWORD accessRights = STANDARD_RIGHTS_ALL | EVENT_MODIFY_STATE;
-  /**
-   * Currently, we always create anonymous events, and so the `name`
-   * and `securityAttributes` arguments are always `NULL`.
-   *
-   * The emulation for pre-Vista system calls `CreateEventA` in order to
-   * make porting to Win9x easier.
-   *
-   * If we start using named events, the emulation will need to be updated
-   * to call `CreateEventW` on NT and `CreateEventA` on Win9x.
-   */
   return CreateEventExW (NULL, NULL, flags, accessRights);
 }
 
 void *winpthreads_create_mutex (int flags) {
   DWORD accessRights = STANDARD_RIGHTS_ALL | MUTEX_MODIFY_STATE;
-  /**
-   * Currently, we always create anonymous mutexes, and so the `name`
-   * and `securityAttributes` arguments are always `NULL`.
-   *
-   * The emulation for pre-Vista system calls `CreateMutexA` in order to
-   * make porting to Win9x easier.
-   *
-   * If we start using named mutexes, the emulation will need to be updated
-   * to call `CreateMutexW` on NT and `CreateMutexA` on Win9x.
-   */
   return CreateMutexExW (NULL, NULL, flags, accessRights);
 }
 
 void *winpthreads_create_semaphore (int flags, int initialCount, int maximumCount) {
   DWORD accessRights = STANDARD_RIGHTS_ALL | SEMAPHORE_MODIFY_STATE;
-  /**
-   * Currently, we always create anonymous semaphores, and so the `name` and
-   * `securityAttributes` arguments are always `NULL`.
-   *
-   * The emulation for pre-Vista system calls `CreateSemaphoreA` in order to
-   * make porting to Win9x easier.
-   *
-   * If we start using named semaphores, the emulation will need to be updated
-   * to call `CreateSemaphoreW` on NT and `CreateSemaphoreA` on Win9x.
-   */
   return CreateSemaphoreExW (NULL, initialCount, maximumCount, NULL, flags, accessRights);
 }
 
