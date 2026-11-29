@@ -811,7 +811,7 @@ src_msvcrtarm32=\
   stdio/scanf.S \
   string/msvcr80plus_wcstok.c
 
-src_msvcrtarm32+=\
+src_msvcrt_extra_math_arm32=\
   math/arm/nearbyint.S \
   math/arm/nearbyintf.S \
   math/arm/nearbyintl.S \
@@ -859,6 +859,8 @@ src_msvcrtarm32+=\
   math/arm-common/scalbn.c \
   math/arm-common/scalbnf.c \
   math/arm-common/scalbnl.c
+
+src_msvcrtarm32+=$(src_msvcrt_extra_math_arm32)
 
 # Files included in libmsvcrt-os.a (for msvcrt.dll) on arm64
 src_msvcrtarm64=\
@@ -1296,6 +1298,10 @@ src_msvcr110=\
   $(src_post_msvcr71) \
   $(src_post_msvcr80) \
   $(src_post_msvcr100)
+
+src_msvcr110arm32=\
+  $(src_msvcr110) \
+  $(src_msvcrt_extra_math_arm32)
 
 src_msvcr120=\
   $(src_post_msvcr71) \
@@ -2586,7 +2592,7 @@ libarm32_libmsvcrt_common_a_SOURCES = $(src_msvcrt_commonarm32)
 libarm32_libmsvcrt_common_a_CPPFLAGS=$(CPPFLAGSARM32) -D__LIBMSVCRT__ $(extra_include) $(sysincludes)
 libarm32_libmsvcrt_extra_a_SOURCES = $(src_msvcrtarm32)
 libarm32_libmsvcrt_extra_a_CPPFLAGS=$(CPPFLAGSARM32) -D__LIBMSVCRT__ -D__LIBMSVCRT_OS__ $(extra_include) $(sysincludes)
-libarm32_libmsvcr110_extra_a_SOURCES = $(src_msvcr110)
+libarm32_libmsvcr110_extra_a_SOURCES = $(src_msvcr110arm32)
 libarm32_libmsvcr110_extra_a_CPPFLAGS=$(CPPFLAGSARM32) -D__LIBMSVCRT__ $(extra_include) $(sysincludes)
 libarm32_libmsvcr120_extra_a_SOURCES = $(src_msvcr120)
 libarm32_libmsvcr120_extra_a_CPPFLAGS=$(CPPFLAGSARM32) -D__LIBMSVCRT__ $(extra_include) $(sysincludes)
