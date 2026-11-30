@@ -330,6 +330,7 @@ src_msvcrt_common_add_x86_64=\
 
 # Arch specific files included in all libmsvcr*.a on arm
 src_msvcrt_common_add_arm=\
+  math/arm-common/powl.c \
   math/cbrtl.c \
   math/erfl.c \
   math/fdiml.c \
@@ -846,7 +847,6 @@ src_msvcrtarm32+=\
   math/arm-common/logbl.c \
   math/arm-common/pow.c \
   math/arm-common/powf.c \
-  math/arm-common/powl.c \
   math/arm-common/remainder.c \
   math/arm-common/remainderf.c \
   math/arm-common/remainderl.c \
@@ -895,7 +895,6 @@ src_msvcrtarm64=\
   math/arm-common/logbl.c \
   math/arm-common/pow.c \
   math/arm-common/powf.c \
-  math/arm-common/powl.c \
   math/arm-common/remainder.c \
   math/arm-common/remainderf.c \
   math/arm-common/remainderl.c \

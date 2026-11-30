@@ -264,7 +264,7 @@ F_LD64(floorl == floor)
 F_LD64(fmodl == fmod)
 F_LD64(log10l == log10)
 F_LD64(logl == log)
-; FIXME: Why is powl alias defined only for UCRT?
+; pow symbol is broken in msvcr120 DLL, it is working only in UCRT
 #ifdef UCRTBASE
 F_LD64(powl == pow)
 #endif
