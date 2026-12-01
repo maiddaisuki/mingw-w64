@@ -254,33 +254,22 @@ src_msvcrt_common=\
   stdio/stat64.c \
   stdio/wstat32i64.c \
   stdio/wstat64.c \
-  math/cbrt.c math/cbrtf.c \
-  math/copysign.c math/copysignf.c \
   math/coshf.c \
   math/expf.c \
   math/fabs.c math/fabsf.c \
-  math/fdim.c math/fdimf.c \
-  math/fma.c math/fmaf.c \
-  math/fmax.c math/fmaxf.c \
-  math/fmin.c math/fminf.c \
   math/frexp.c \
   math/hypot.c \
-  math/llrint.c math/llrintf.c \
-  math/llround.c math/llroundf.c \
   math/log10f.c \
   math/logf.c \
   math/lrint.c math/lrintf.c \
   math/lround.c math/lroundf.c \
   math/modf.c math/modff.c \
-  math/nextafterf.c \
   math/nexttoward.c math/nexttowardf.c \
   math/powf.c \
   math/round.c math/roundf.c \
-  math/s_erf.c math/sf_erf.c \
   math/sinhf.c \
   math/sqrt.c math/sqrtf.c \
-  math/tanhf.c \
-  math/tgamma.c math/tgammaf.c
+  math/tanhf.c
 
 # Arch specific files included in all libmsvcr*.a on x86
 src_msvcrt_common_add_x86=\
@@ -400,9 +389,30 @@ src_msvcrt=\
   ctype/wctrans.c \
   ctype/wctype.c \
   locale/_configthreadlocale.c \
+  math/cbrt.c \
+  math/cbrtf.c \
+  math/copysign.c \
+  math/copysignf.c \
+  math/fdim.c \
+  math/fdimf.c \
+  math/fma.c \
+  math/fmaf.c \
+  math/fmax.c \
+  math/fmaxf.c \
+  math/fmin.c \
+  math/fminf.c \
+  math/llrint.c \
+  math/llrintf.c \
+  math/llround.c \
+  math/llroundf.c \
   math/nan.c \
   math/nanf.c \
   math/nanl.c \
+  math/nextafterf.c \
+  math/s_erf.c \
+  math/sf_erf.c \
+  math/tgamma.c \
+  math/tgammaf.c \
   misc/__sys_errlist.c \
   misc/__sys_nerr.c \
   misc/_aligned_msize.c \
@@ -1142,10 +1152,31 @@ src_pre_msvcr120=\
   ctype/iswprint.c \
   ctype/wctrans.c \
   ctype/wctype.c \
+  math/cbrt.c \
+  math/cbrtf.c \
   math/i386__copysignf.c \
+  math/copysign.c \
+  math/copysignf.c \
+  math/fdim.c \
+  math/fdimf.c \
+  math/fma.c \
+  math/fmaf.c \
+  math/fmax.c \
+  math/fmaxf.c \
+  math/fmin.c \
+  math/fminf.c \
+  math/llrint.c \
+  math/llrintf.c \
+  math/llround.c \
+  math/llroundf.c \
   math/nan.c \
   math/nanf.c \
   math/nanl.c \
+  math/nextafterf.c \
+  math/s_erf.c \
+  math/sf_erf.c \
+  math/tgamma.c \
+  math/tgammaf.c \
   stdio/scanf.S
 
 src_pre_msvcr120_post_msvcr71=\
