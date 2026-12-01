@@ -272,7 +272,7 @@ src_msvcrt_common=\
   math/lrint.c math/lrintf.c \
   math/lround.c math/lroundf.c \
   math/modf.c math/modff.c \
-  math/nextafterf.c math/nextafterl.c \
+  math/nextafterf.c \
   math/nexttoward.c math/nexttowardf.c \
   math/powf.c \
   math/round.c math/roundf.c \
@@ -341,6 +341,7 @@ src_msvcrt_common_add_arm=\
   math/llroundl.c \
   math/lrintl.c \
   math/lroundl.c \
+  math/nextafterl.c \
   math/rintl.c \
   math/roundl.c \
   math/tgammal.c \
@@ -578,7 +579,6 @@ endif
 src_ucrtbase32=\
   $(src_ucrtbase) \
   math/fabsf.c \
-  math/nextafterl.c \
   math/nexttoward.c math/nexttowardf.c \
   math/coshf.c \
   math/expf.c \
@@ -606,7 +606,6 @@ src_ucrtbase32=\
 src_ucrtbase64=\
   $(src_ucrtbase) \
   math/fabsf.c \
-  math/nextafterl.c \
   math/nexttoward.c math/nexttowardf.c \
   math/sincos.c \
   math/sincosf.c
@@ -1451,6 +1450,7 @@ src_libmingwex=\
 src_libmingwex_x86=\
   math/cbrtl.c              math/erfl.c               math/fdiml.c              math/fmal.c               math/fmaxl.c              \
   math/fminl.c              math/llrintl.c            math/llroundl.c           math/lrintl.c             math/lroundl.c            \
+  math/nextafterl.c         \
   math/rintl.c              math/roundl.c             math/tgammal.c            math/truncl.c             math/nanl.c               \
   math/x86/_chgsignl.S      math/x86/acosh.def.h      math/x86/acoshl.c         math/x86/acosl.c          \
   math/x86/asinhl.c         math/x86/asinl.c          math/x86/atan2l.c         \
