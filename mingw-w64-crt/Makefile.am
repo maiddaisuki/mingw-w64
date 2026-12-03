@@ -4701,6 +4701,8 @@ libarm64/%.gen.def: lib-common/%.def.in
 libarm64/%.arm64ec.def: lib-common/%.def.in
 	$(AM_V_GEN)$(MKDIR_P) $(@D) && $(CPP) -x c $(CPPFLAGSARM64EC) $< -Wp,-w -P -I$(top_srcdir)/def-include | sed -E 's/^([^ ]+)@[0-9]+( |\r?$$)/\1\2/' > $@
 
+if OBJCOPY_HAS_ADD_SYMBOL
+
 lib32/%_manifest.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-i386 --input-format=rc --output-format=coff -i $< -o $@
 	$(OBJCOPY) --add-symbol ___mingw_crt_default_manifest=.rsrc:0 $@
@@ -4708,6 +4710,28 @@ lib32/%_manifest.o: lib-common/%_manifest.rc
 lib64/%_manifest.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-x86-64 --input-format=rc --output-format=coff -i $< -o $@
 	$(OBJCOPY) --add-symbol __mingw_crt_default_manifest=.rsrc:0 $@
+
+else !OBJCOPY_HAS_ADD_SYMBOL
+
+lib32/%_manifest.sym.o:
+	printf '.section .rdata, "dr"\n.globl ___mingw_crt_default_manifest\n___mingw_crt_default_manifest:\n' | $(COMPILE32) -c -x assembler - -o $@
+
+lib64/%_manifest.sym.o:
+	printf '.section .rdata, "dr"\n.globl __mingw_crt_default_manifest\n__mingw_crt_default_manifest:\n' | $(COMPILE64) -c -x assembler - -o $@
+
+lib32/%_manifest.data.o: lib-common/%_manifest.rc
+	$(WINDRES) --target=pe-i386 --input-format=rc --output-format=coff -i $< -o $@
+
+lib64/%_manifest.data.o: lib-common/%_manifest.rc
+	$(WINDRES) --target=pe-x86-64 --input-format=rc --output-format=coff -i $< -o $@
+
+lib32/%_manifest.o: lib32/%_manifest.sym.o lib32/%_manifest.data.o
+	$(CCLD) -nostdlib -r $^ -o $@
+
+lib64/%_manifest.o: lib64/%_manifest.sym.o lib64/%_manifest.data.o
+	$(CCLD) -nostdlib -r $^ -o $@
+
+endif !OBJCOPY_HAS_ADD_SYMBOL
 
 # Don't compile these, but install as is:
 #

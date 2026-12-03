@@ -80,6 +80,20 @@ rm -f test.def libtest.a
 AC_MSG_RESULT([$dlltool_has_temp_prefix])
 AM_CONDITIONAL([DLLTOOL_HAS_TEMP_PREFIX],[test $dlltool_has_temp_prefix = yes])
 
+AC_MSG_CHECKING([whether objcopy supports --add-symbol])
+objcopy_has_add_symbol=no
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([], [])],
+  [
+    AS_IF(
+      [$OBJCOPY --add-symbol=test_sym=0 conftest.$ac_objext conftest_out.$ac_objext >AS_MESSAGE_LOG_FD 2>&AS_MESSAGE_LOG_FD],
+      [objcopy_has_add_symbol=yes]
+    )
+    rm -f conftest_out.$ac_objext
+  ]
+)
+AC_MSG_RESULT([$objcopy_has_add_symbol])
+AM_CONDITIONAL([OBJCOPY_HAS_ADD_SYMBOL],[test $objcopy_has_add_symbol = yes])
+
 # Find libgcc for testcases/t_global_ctors.
 AS_VAR_SET([TARGET_LIBGCC_FILE_NAME], [`$CC -print-libgcc-file-name`])
 AC_SUBST([TARGET_LIBGCC_FILE_NAME])
