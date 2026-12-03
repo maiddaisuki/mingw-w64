@@ -4703,11 +4703,19 @@ libarm64/%.arm64ec.def: lib-common/%.def.in
 
 lib32/%_manifest.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-i386 --input-format=rc --output-format=coff -i $< -o $@
+if OBJCOPY_HAS_ADD_SYMBOL
 	$(OBJCOPY) --add-symbol ___mingw_crt_default_manifest=.rsrc:0 $@
+else
+	$(OBJCOPY) --globalize-symbol=$$R000000 --redefine-sym=$$R000000=___mingw_crt_default_manifest $@
+endif
 
 lib64/%_manifest.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-x86-64 --input-format=rc --output-format=coff -i $< -o $@
+if OBJCOPY_HAS_ADD_SYMBOL
 	$(OBJCOPY) --add-symbol __mingw_crt_default_manifest=.rsrc:0 $@
+else
+	$(OBJCOPY) --globalize-symbol=$$R000000 --redefine-sym=$$R000000=__mingw_crt_default_manifest $@
+endif
 
 # Don't compile these, but install as is:
 #
