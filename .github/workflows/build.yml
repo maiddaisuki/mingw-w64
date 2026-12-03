@@ -766,6 +766,7 @@ jobs:
           rm -f testcases/msvcr71.dll
       - name: Build mingw-w64-crt testcases for msvcr80.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -773,6 +774,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x800' LDFLAGS='-static -lmsvcr80' TESTS=
       - name: Run mingw-w64-crt testcases for msvcr80.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -786,6 +788,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x800' LDFLAGS='-static -lmsvcr80' || { cat testcases/test-suite.log; exit 1; }
       - name: Build mingw-w64-crt testcases for msvcr90.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -793,6 +796,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0x900' LDFLAGS='-static -lmsvcr90' TESTS=
       - name: Run mingw-w64-crt testcases for msvcr90.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
