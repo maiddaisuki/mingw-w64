@@ -24,7 +24,7 @@
  * since Windows Vista. Only attempt to set `stderr` to Unicode translation
  * mode with msvcrt.dll, or msvcr80.dll and later.
  */
-#if __MSVCRT_VERSION__ == 0x0600 || __MSVCRT_VERSION__ >= 0x0800
+#if __MSVCRT_VERSION__ == 0x0600 || __MSVCRT_VERSION__ >= 0x0900
 #define TEST_UNICODE_MODE
 #endif
 
