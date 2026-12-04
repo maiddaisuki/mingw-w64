@@ -4714,10 +4714,10 @@ lib64/%_manifest.o: lib-common/%_manifest.rc
 else !OBJCOPY_HAS_ADD_SYMBOL
 
 lib32/%_manifest.sym.o:
-	printf '.section .rdata, "dr"\n.globl ___mingw_crt_default_manifest\n___mingw_crt_default_manifest:\n' | $(COMPILE32) -c -x assembler - -o $@
+	printf '.section .rdata, "dr"\n.globl ___mingw_crt_default_manifest\n___mingw_crt_default_manifest:\n' | $(COMPILE32) -Wno-unused-command-line-argument -c -x assembler - -o $@
 
 lib64/%_manifest.sym.o:
-	printf '.section .rdata, "dr"\n.globl __mingw_crt_default_manifest\n__mingw_crt_default_manifest:\n' | $(COMPILE64) -c -x assembler - -o $@
+	printf '.section .rdata, "dr"\n.globl __mingw_crt_default_manifest\n__mingw_crt_default_manifest:\n' | $(COMPILE64) -Wno-unused-command-line-argument -c -x assembler - -o $@
 
 lib32/%_manifest.data.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-i386 --input-format=rc --output-format=coff -i $< -o $@
