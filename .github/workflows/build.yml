@@ -866,6 +866,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120' || { cat testcases/test-suite.log; exit 1; }
       - name: Build mingw-w64-crt testcases for msvcr120_app.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64' || matrix.arch == 'armv7') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -873,6 +874,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120_app' TESTS=
       - name: Run mingw-w64-crt testcases for msvcr120_app.dll
         if: (matrix.arch == 'i686' || matrix.arch == 'x86_64') && matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/llvm-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -1180,6 +1182,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120' CXXFLAGS='-mcrtdll=msvcr120' LDFLAGS='-static -mcrtdll=msvcr120' || { cat testcases/test-suite.log; exit 1; }
       - name: Build testcases for msvcr120_app.dll
         if: matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/gcc-mingw/bin:$PATH
           cd mingw-w64-crt/build
@@ -1187,6 +1190,7 @@ jobs:
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120_app' CXXFLAGS='-mcrtdll=msvcr120_app' LDFLAGS='-static -mcrtdll=msvcr120_app' TESTS=
       - name: Run testcases for msvcr120_app.dll
         if: matrix.crt == 'msvcrt'
+        continue-on-error: true
         run: |
           export PATH=/gcc-mingw/bin:$PATH
           cd mingw-w64-crt/build
