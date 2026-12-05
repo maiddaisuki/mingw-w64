@@ -4726,10 +4726,10 @@ lib64/%_manifest.data.o: lib-common/%_manifest.rc
 	$(WINDRES) --target=pe-x86-64 --input-format=rc --output-format=coff -i $< -o $@
 
 lib32/%_manifest.o: lib32/%_manifest.sym.o lib32/%_manifest.data.o
-	$(CCLD) -nostdlib -r $^ -o $@
+	$(CCLD) -nostdlib -Wl,-r $^ -o $@
 
 lib64/%_manifest.o: lib64/%_manifest.sym.o lib64/%_manifest.data.o
-	$(CCLD) -nostdlib -r $^ -o $@
+	$(CCLD) -nostdlib -Wl,-r $^ -o $@
 
 endif !OBJCOPY_HAS_ADD_SYMBOL
 
