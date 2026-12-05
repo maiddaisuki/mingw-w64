@@ -1023,6 +1023,14 @@ jobs:
           ./vcredist.exe -q -norestart
           rm -f vcredist.exe
           make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120' CXXFLAGS='-mcrtdll=msvcr120' LDFLAGS='-static -mcrtdll=msvcr120' || { cat testcases/test-suite.log; exit 1; }
+      - name: Build testcases for msvcr120_app.dll
+        if: matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/gcc-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CFLAGS='-mcrtdll=msvcr120_app' CXXFLAGS='-mcrtdll=msvcr120_app' LDFLAGS='-static -mcrtdll=msvcr120_app' TESTS=
       - name: Build and run testcases for ucrtapp
         if: matrix.crt == 'ucrt'
         run: |
