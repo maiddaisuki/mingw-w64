@@ -760,6 +760,14 @@ jobs:
           ./vcredist.exe -q -norestart
           rm -f vcredist.exe
           make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120' || { cat testcases/test-suite.log; exit 1; }
+      - name: Build mingw-w64-crt testcases for msvcr120_app.dll
+        if: (matrix.arch == 'i686' || matrix.arch == 'x86_64' || matrix.arch == 'armv7') && matrix.crt == 'msvcrt'
+        continue-on-error: true
+        run: |
+          export PATH=/llvm-mingw/bin:$PATH
+          cd mingw-w64-crt/build
+          make -j$(nproc) -C testcases clean
+          make -j$(nproc) check -k -O --no-print-directory CPPFLAGS='-D__MSVCRT_VERSION__=0xC00' LDFLAGS='-static -lmsvcr120_app' TESTS=
       - name: Build mingw-w64-crt testcases for ucrtapp
         if: matrix.crt == 'ucrt'
         run: |
