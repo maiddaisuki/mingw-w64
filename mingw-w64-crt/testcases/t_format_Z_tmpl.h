@@ -57,6 +57,8 @@ int main() {
 	/*
 	 * These tests do not work with msvcrt20.dll, msvcrt40.dll and msvcr40d.dll
 	 * which do not support %Z format. All older and new CRT libraries support it.
+	 * This applies for the case when using %Z format directly from CRT library
+	 * which is activated by __USE_MINGW_ANSI_STDIO == 0.
 	 *
 	 * UCRT does not accept nul characters in ANSI_STRING for wide printf functions
 	 * and treats them as errors (signaled by negative return value and stopping
@@ -64,7 +66,7 @@ int main() {
 	 * in UNICODE_STRING are accepted by both narrow and wide printf functions.
 	 */
 
-#if __MSVCRT_VERSION__ >= 0x200 && __MSVCRT_VERSION__ <= 0x400
+#if __USE_MINGW_ANSI_STDIO == 0 && __MSVCRT_VERSION__ >= 0x200 && __MSVCRT_VERSION__ <= 0x400
 	return 77;
 #endif
 
