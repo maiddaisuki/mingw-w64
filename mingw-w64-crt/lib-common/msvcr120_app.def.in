@@ -1864,7 +1864,7 @@ asinh
 asinhf
 F_ARM32(asinhl) ; Can't use long double functions from the CRT on x86
 atan
-atan2
+F_ARM_ANY(atan2) ; i386 and x64 atan2 replaced by emu because is not C99-compatible
 F_NON_I386(atan2f)
 F_NON_I386(atanf)
 atanh

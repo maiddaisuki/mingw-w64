@@ -1845,7 +1845,7 @@ asinh
 asinhf
 ; asinhl ; Can't use long double functions from the CRT on x86
 atan
-atan2
+; atan2 replaced by emu because is not C99-compatible
 atan2f
 atanf
 atanh

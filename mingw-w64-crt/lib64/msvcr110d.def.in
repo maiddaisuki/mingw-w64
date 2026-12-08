@@ -1792,7 +1792,7 @@ asctime_s
 asin
 asinf DATA ; overwritten
 atan
-atan2 DATA ; overwritten
+; atan2 replaced by emu because is not C99-compatible
 atan2f DATA ; overwritten
 atanf DATA ; overwritten
 _crt_atexit == atexit ; rename atexit to _crt_atexit for compatibility with UCRT, real atexit function provided by mingw-w64

@@ -1226,7 +1226,7 @@ asctime_s
 asin
 asinf DATA
 atan
-atan2 DATA
+; atan2 replaced by emu because is not C99-compatible
 atan2f DATA
 atanf DATA
 _crt_atexit == atexit ; rename atexit to _crt_atexit for compatibility with UCRT, real atexit function provided by mingw-w64
