@@ -945,7 +945,10 @@ src_pre_msvcrt20=\
   stdio/_wstat32.c \
   stdio/fgetws.c \
   stdio/fputws.c \
-  stdio/iob_func.c
+  stdio/iob_func.c \
+  stdlib/_itow.c \
+  stdlib/_ltow.c \
+  stdlib/_ultow.c
 
 src_pre_msvcrt40=\
   misc/__dstbias.c \
