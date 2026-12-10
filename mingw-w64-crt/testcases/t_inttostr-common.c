@@ -24,6 +24,10 @@
  * - _ui64to{a,w}
  */
 
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic ignored "-Wtype-limits"
+#endif
+
 int main (void) {
   mingw_test_init ();
 
