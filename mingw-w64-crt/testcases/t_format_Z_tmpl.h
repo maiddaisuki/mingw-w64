@@ -46,7 +46,6 @@ int main() {
 	int ret2;
 	size_t i;
 	FILE *file;
-	wint_t wc;
 
 	(void)ws1; /* avoid "warning: unused variable" on some builds */
 	(void)wbuf3; /* avoid "warning: unused variable" on some builds */
@@ -226,7 +225,7 @@ int main() {
 	_setmode(fileno(file), _O_BINARY);
 	memset(wbuf_read, 0x00, sizeof(wbuf_read));
 	ret2 = fread(wbuf_read, 1, sizeof(wbuf_read), file);
-	for (i = 0; i < ret2; i++)
+	if (ret2 > 0) for (i = 0; i < (size_t)ret2; i++)
 		wbuf[i] = btowc(wbuf_read[i]);
 	if (ret != ARRAY_COUNT(wbuf)-10 || ret2 != ARRAY_COUNT(wbuf) || wmemcmp(wbuf, L"TEST\r\nTEST\r\nTEST\r\nTEST\x00XYZA\r\n(null)\r\n(null)\r\n(null)\r\n(null)\r\n\xFFFF\xFFFF", ARRAY_COUNT(wbuf)) != 0) {
 		fprintf(stderr, "fwprintf ret: expected=%d got=%d\n", ARRAY_COUNT(wbuf)-10, ret);
@@ -249,7 +248,7 @@ int main() {
 	_setmode(fileno(file), _O_BINARY);
 	memset(wbuf2_read, 0x00, sizeof(wbuf2_read));
 	ret2 = fread(wbuf2_read, 1, sizeof(wbuf2_read), file);
-	for (i = 0; i < ret2; i++)
+	if (ret2 > 0) for (i = 0; i < (size_t)ret2; i++)
 		wbuf2[i] = btowc(wbuf2_read[i]);
 	if (ret != ARRAY_COUNT(wbuf2)-9 || ret2 != ARRAY_COUNT(wbuf2) || wmemcmp(wbuf2, L"TEST\r\nTEST\r\nTEST\x00XYZA\r\n(null)\r\n(null)\r\n(null)\r\n(null)\r\n\xFFFF\xFFFF", ARRAY_COUNT(wbuf2)) != 0) {
 		fprintf(stderr, "fwprintf ret: expected=%d got=%d\n", ARRAY_COUNT(wbuf2)-9, ret);
@@ -274,7 +273,7 @@ int main() {
 	_setmode(fileno(file), _O_BINARY);
 	memset(wbuf3_read, 0x00, sizeof(wbuf3_read));
 	ret2 = fread(wbuf3_read, 1, sizeof(wbuf3_read), file);
-	for (i = 0; i < ret2; i++)
+	if (ret2 > 0) for (i = 0; i < (size_t)ret2; i++)
 		wbuf3[i] = btowc(wbuf3_read[i]);
 	if (ret != -1 || ret2 != ARRAY_COUNT(wbuf3) || wmemcmp(wbuf3, L"prefixTEST\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF\xFFFF", ARRAY_COUNT(wbuf3)) != 0) {
 		fprintf(stderr, "fwprintf ret: expected=%d got=%d\n", -1, ret);
