@@ -2300,7 +2300,7 @@ __pformat (int flags, void *dest, int max, const APICHAR *fmt, va_list argv)
      * for this output request.
      */
     dest,                                       /* output goes to here        */
-    flags &= PFORMAT_TO_FILE | PFORMAT_NOLIMIT, /* only these valid initially */
+    flags &= PFORMAT_TO_FILE | PFORMAT_NOLIMIT | PFORMAT_Z_FMT_LEN, /* only these valid initially */
     PFORMAT_IGNORE,                             /* no field width yet         */
     PFORMAT_IGNORE,                             /* nor any precision spec     */
     PFORMAT_RPINIT,                             /* radix point uninitialised  */
@@ -2531,8 +2531,11 @@ __pformat (int flags, void *dest, int max, const APICHAR *fmt, va_list argv)
                   const int term_pos = stream.quota > stream.count ? stream.count : stream.quota;
                   ((wchar_t *)(stream.dest))[term_pos] = L'\0';
                 }
-                /* set return value to -1 and stop processing of fmt input */
-                stream.count = -1;
+                if( !(stream.flags & PFORMAT_Z_FMT_LEN) )
+                {
+                  /* set return value to -1 and stop processing of fmt input */
+                  stream.count = -1;
+                }
                 fmt = L"";
                 break;
               }

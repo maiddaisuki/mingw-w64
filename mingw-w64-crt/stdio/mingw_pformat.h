@@ -60,6 +60,7 @@
  */
 #define PFORMAT_TO_FILE     0x2000
 #define PFORMAT_NOLIMIT     0x4000
+#define PFORMAT_Z_FMT_LEN   0x8000
 
 #if defined(__MINGW32__) || defined(__MINGW64__)
  /*
@@ -68,6 +69,7 @@
   */
 #ifdef __BUILD_WIDEAPI
 # define __pformat        __mingw_wpformat
+# define __pformat_stream __mingw_wpformat_stream
 #define __fputc(X,STR) fputwc((wchar_t) (X), (STR))
 
 # define __printf         __mingw_wprintf
@@ -88,6 +90,7 @@
 
 #else
 # define __pformat        __mingw_pformat
+# define __pformat_stream __mingw_pformat_stream
 #define __fputc(X,STR) fputc((X), (STR))
 
 # define __printf         __mingw_printf
@@ -103,4 +106,5 @@
 #endif
 
 int __cdecl __pformat(int, void *, int, const APICHAR *, va_list) __MINGW_NOTHROW;
+int __cdecl __pformat_stream(typeof(__pformat) *pformat_func, FILE *stream, const APICHAR *fmt, va_list argv) __MINGW_NOTHROW;
 #endif /* !defined PFORMAT_H */
