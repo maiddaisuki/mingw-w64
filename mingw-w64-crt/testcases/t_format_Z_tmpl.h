@@ -49,6 +49,7 @@ int main() {
 
 	(void)ws1; /* avoid "warning: unused variable" on some builds */
 	(void)wbuf3; /* avoid "warning: unused variable" on some builds */
+	(void)wbuf3_read; /* avoid "warning: unused variable" on some builds */
 	(void)wbuf4; /* avoid "warning: unused variable" on some builds */
 
 	mingw_test_init ();
