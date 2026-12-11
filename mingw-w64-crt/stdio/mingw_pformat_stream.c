@@ -12,6 +12,15 @@
 
 #include "mingw_pformat.h"
 
+/* Mute false-positive gcc warnings for __ms printf functions:
+   - unknown conversion type character ‘Z’ in format [-Wformat=]
+   - too many arguments for format [-Wformat-extra-args]
+*/
+#if defined(__GNUC__) && !defined(__clang__)
+  #pragma GCC diagnostic ignored "-Wformat="
+  #pragma GCC diagnostic ignored "-Wformat-extra-args"
+#endif
+
 /* This file is compiled with defines options specially for each msvcr*.dll
  * library and included into the specific import libmsvcr*.a library.
  * Therefore it cannot depend on symbols from libmingwex.a library because of
@@ -73,10 +82,15 @@ int __cdecl __pformat_stream(typeof(__pformat) *pformat_func, FILE *stream, cons
      * counted strings with all nul chars. fprintf is internally thread safe.
      */
   #ifdef __BUILD_WIDEAPI
-    const UNICODE_STRING s = { .Length = retval * sizeof( wchar_t ), .MaximumLength = retval * sizeof( wchar_t ), .Buffer = buf };
+    UNICODE_STRING s;
+  #else
+    ANSI_STRING s;
+  #endif
+    s.MaximumLength = s.Length = retval * sizeof( APICHAR );
+    s.Buffer = buf;
+  #ifdef __BUILD_WIDEAPI
     retval = __ms_fwprintf( stream, L"%wZ", &s );
   #else
-    const ANSI_STRING s = { .Length = retval, .MaximumLength = retval, .Buffer = buf };
     retval = __ms_fprintf( stream, "%hZ", &s );
   #endif
 
