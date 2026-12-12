@@ -392,6 +392,8 @@ src_msvcrt=\
   stdio/_ftelli64.c \
   stdio/_getc_nolock.c \
   stdio/mingw_lock.c \
+  stdio/mingw_pformat_stream.c \
+  stdio/mingw_pformat_stream_wide.c \
   stdio/msvcrtos_ftruncate64.c \
   stdio/msvcr110pre_fstat32.c \
   stdio/msvcr110pre_fstat64i32.c \
@@ -466,6 +468,8 @@ src_ucrtbase=\
   misc/_onexit.c \
   misc/output_format.c \
   misc/ucrt-access.c \
+  stdio/mingw_pformat_stream.c \
+  stdio/mingw_pformat_stream_wide.c \
   stdio/msvcr80plus_ftruncate64.c \
   stdio/ucrt___local_stdio_printf_options.c \
   stdio/ucrt___local_stdio_scanf_options.c \
@@ -972,6 +976,10 @@ src_pre_msvcrt60=\
   stdio/atoll.c \
   stdio/mingw_dummy__lock.c
 
+src_pre_msvcrt60_post_crtdll=\
+  stdio/mingw_pformat_stream_nofmtz.c \
+  stdio/mingw_pformat_stream_wide_nofmtz.c
+
 src_pre_msvcr70=\
   ctype/__pctype_func.c \
   ctype/__pwctype_func.c \
@@ -1104,6 +1112,10 @@ src_pre_msvcr120_post_msvcr71=\
   ctype/_isblank_l.c \
   ctype/_iswblank_l.c
 
+src_post_msvcrt40=\
+  stdio/mingw_pformat_stream.c \
+  stdio/mingw_pformat_stream_wide.c
+
 src_post_msvcr71=\
   ctype/_iscsym_l.c \
   ctype/_iscsymf_l.c \
@@ -1142,12 +1154,15 @@ src_crtdll=\
   misc/crtdll__longjmpex.c \
   misc/crtdll_fstat.c \
   misc/crtdll_stat.c \
-  misc/__p__mbctype.c
+  misc/__p__mbctype.c \
+  stdio/mingw_pformat_stream_nolock.c \
+  stdio/mingw_pformat_stream_wide_nolock.c
 
 src_msvcrt10=\
   $(src_pre_msvcrt20) \
   $(src_pre_msvcrt40) \
   $(src_pre_msvcrt60) \
+  $(src_pre_msvcrt60_post_crtdll) \
   $(src_pre_msvcr70) \
   $(src_pre_msvcr71) \
   $(src_pre_msvcr80) \
@@ -1161,6 +1176,7 @@ src_msvcrt10=\
 src_msvcrt20=\
   $(src_pre_msvcrt40) \
   $(src_pre_msvcrt60) \
+  $(src_pre_msvcrt60_post_crtdll) \
   $(src_pre_msvcr70) \
   $(src_pre_msvcr71) \
   $(src_pre_msvcr80) \
@@ -1174,6 +1190,7 @@ src_msvcrt20=\
 
 src_msvcrt40=\
   $(src_pre_msvcrt60) \
+  $(src_pre_msvcrt60_post_crtdll) \
   $(src_pre_msvcr70) \
   $(src_pre_msvcr71) \
   $(src_pre_msvcr80) \
@@ -1194,6 +1211,7 @@ src_msvcrtd=\
   $(src_pre_msvcr100_post_msvcrt10) \
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
+  $(src_post_msvcrt40) \
   locale/___lc_codepage_func.c \
   locale/___lc_handle_func.c \
   misc/msvcrt__getmainargs.c \
@@ -1207,6 +1225,7 @@ src_msvcr70=\
   $(src_pre_msvcr100_post_msvcrt10) \
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
+  $(src_post_msvcrt40) \
   misc/__p__osplatform.c
 
 src_msvcr71=\
@@ -1216,6 +1235,7 @@ src_msvcr71=\
   $(src_pre_msvcr100_post_msvcrt10) \
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
+  $(src_post_msvcrt40) \
   misc/__p__osplatform.c
 
 src_msvcr80=\
@@ -1225,6 +1245,7 @@ src_msvcr80=\
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
   $(src_pre_msvcr120_post_msvcr71) \
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71)
 
 src_msvcr90=\
@@ -1233,6 +1254,7 @@ src_msvcr90=\
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
   $(src_pre_msvcr120_post_msvcr71) \
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71) \
   $(src_post_msvcr80)
 
@@ -1240,23 +1262,27 @@ src_msvcr100=\
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
   $(src_pre_msvcr120_post_msvcr71) \
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71) \
   $(src_post_msvcr80)
 
 src_msvcr110=\
   $(src_pre_msvcr120) \
   $(src_pre_msvcr120_post_msvcr71) \
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71) \
   $(src_post_msvcr80) \
   $(src_post_msvcr100)
 
 src_msvcr120=\
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71) \
   $(src_post_msvcr80) \
   $(src_post_msvcr100) \
   $(src_post_msvcr110)
 
 src_msvcr120_app=\
+  $(src_post_msvcrt40) \
   $(src_post_msvcr71) \
   $(src_post_msvcr80) \
   $(src_post_msvcr100) \
