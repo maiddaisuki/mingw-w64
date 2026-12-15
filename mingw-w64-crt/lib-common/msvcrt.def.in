@@ -1843,8 +1843,8 @@ vswprintf_s
 vwprintf_s
 ; wcrtomb replaced by emu, CRT version does not report invalid conversion state
 wcrtomb_s
-wcscat_s
-wcscpy_s
+F_ARM_ANY(wcscat_s) ; i386 and x64 wcscpy_s replaced by emu
+F_ARM_ANY(wcscpy_s) ; i386 and x64 wcscpy_s replaced by emu
 wcsncat_s
 wcsncpy_s
 F_ARM_ANY(wcsnlen) ; i386 and x64 wcsnlen replaced by emu

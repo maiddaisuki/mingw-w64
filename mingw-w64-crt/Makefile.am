@@ -441,6 +441,8 @@ src_msvcrt_add_x86=\
   secapi/sprintf_s.c \
   secapi/strerror_s.c \
   secapi/vsprintf_s.c \
+  secapi/wcscat_s.c \
+  secapi/wcscpy_s.c \
   stdio/scanf.S
 
 # Files included in libucrt*.a
@@ -1061,6 +1063,8 @@ src_pre_msvcr80=\
   misc/winbs_ushort.c \
   secapi/getenv_s.c \
   secapi/rand_s.c \
+  secapi/wcscat_s.c \
+  secapi/wcscpy_s.c \
   secapi/wcstok_s.c \
   stdio/_findfirst64i32.c \
   stdio/_findnext64i32.c \
