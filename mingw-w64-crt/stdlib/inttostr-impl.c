@@ -51,6 +51,8 @@
  *
  * - INTTOSTR_IMPL_SIGNED: must be defined when `INTTOSTR_IMPL_TYPE` is signed
  * - INTTOSTR_IMPL_WIDE: must be defined when implementing wide variants
+ * - INTTOSTR_IMPL_ALIAS: define an alias with given name
+ * - INTTOSTR_IMPL_ALIAS_TYPE: type used by the alias
  */
 
 #ifndef INTTOSTR_IMPL_FUNCNAME
@@ -186,3 +188,24 @@ INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value
 }
 
 INTTOSTR_IMPL_CHARTYPE *(__cdecl *__MINGW_IMP_SYMBOL (INTTOSTR_IMPL_FUNCNAME)) (INTTOSTR_IMPL_TYPE, INTTOSTR_IMPL_CHARTYPE *, int) = INTTOSTR_IMPL_FUNCNAME;
+
+/**
+ * Provide an alias.
+ */
+#ifdef INTTOSTR_IMPL_ALIAS
+#ifndef INTTOSTR_IMPL_ALIAS_TYPE
+#error INTTOSTR_IMPL_ALIAS_TYPE must be defined when INTTOSTR_IMPL_ALIAS is defined
+#endif
+
+/**
+ * Alias for the plain symbol.
+ */
+__attribute__ ((alias (__MINGW64_STRINGIFY (INTTOSTR_IMPL_FUNCNAME))))
+INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_ALIAS (INTTOSTR_IMPL_ALIAS_TYPE, INTTOSTR_IMPL_CHARTYPE *, int);
+
+/**
+ * Alias for the import symbol.
+ */
+__attribute__ ((alias (__MINGW64_STRINGIFY (__MINGW_IMP_SYMBOL (INTTOSTR_IMPL_FUNCNAME)))))
+extern INTTOSTR_IMPL_CHARTYPE *(__cdecl *__MINGW_IMP_SYMBOL (INTTOSTR_IMPL_ALIAS)) (INTTOSTR_IMPL_ALIAS_TYPE, INTTOSTR_IMPL_CHARTYPE *, int);
+#endif

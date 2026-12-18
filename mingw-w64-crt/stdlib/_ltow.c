@@ -9,4 +9,6 @@
 #define INTTOSTR_IMPL_TYPE_MAX LONG_MAX
 #define INTTOSTR_IMPL_SIGNED
 #define INTTOSTR_IMPL_WIDE
+#define INTTOSTR_IMPL_ALIAS      _itow
+#define INTTOSTR_IMPL_ALIAS_TYPE int
 #include "inttostr-impl.c"

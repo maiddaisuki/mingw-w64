@@ -948,7 +948,6 @@ src_pre_msvcrt20=\
   stdio/fgetws.c \
   stdio/fputws.c \
   stdio/iob_func.c \
-  stdlib/_itow.c \
   stdlib/_ltow.c \
   stdlib/_ultow.c \
   stdlib/_wtoi.c \
