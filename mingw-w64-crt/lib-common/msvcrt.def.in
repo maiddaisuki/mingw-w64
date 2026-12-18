@@ -681,7 +681,8 @@ _ismbslead
 _ismbstrail
 _isnan
 _itoa
-F_NON_I386(_itow); replaced by emu on i386, CRT version triggers segfault when its radix argument is 2
+F_I386(_itow == _ltow) ; _itow on Windows XP and older versions (fixed in Windows Server 2003) cause stack overflow for radix < 4, _ltow has same ABI and is working fine
+F_NON_I386(_itow)
 _j0
 _j1
 _jn

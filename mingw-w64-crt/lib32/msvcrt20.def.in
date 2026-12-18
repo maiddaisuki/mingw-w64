@@ -1066,7 +1066,7 @@ _ismbslead
 _ismbstrail
 _isnan
 _itoa
-; _itow; replaced by emu, CRT version triggers segfault when its radix argument is 2
+_itow == _ltow ; _itow cause stack overflow for radix < 4, _ltow has same ABI and is working fine
 _j0
 _j1
 _jn

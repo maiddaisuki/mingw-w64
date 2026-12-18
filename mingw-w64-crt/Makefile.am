@@ -653,7 +653,6 @@ src_msvcrt32=\
   stdio/_wfindnext64i32.c \
   stdio/_wstat64.c \
   stdio/_wstat64i32.c \
-  stdlib/_itow.c \
   stdlib/_i64toa.c \
   stdlib/_i64tow.c \
   stdlib/_strtoi64.c \
@@ -949,6 +948,7 @@ src_pre_msvcrt20=\
   stdio/fgetws.c \
   stdio/fputws.c \
   stdio/iob_func.c \
+  stdlib/_itow.c \
   stdlib/_ltow.c \
   stdlib/_ultow.c \
   stdlib/_wtoi.c \
@@ -1020,8 +1020,7 @@ src_pre_msvcr70=\
   stdlib/_wcstoui64.c
 
 src_pre_msvcr71=\
-  misc/_set_purecall_handler.c \
-  stdlib/_itow.c
+  misc/_set_purecall_handler.c
 
 src_pre_msvcr80=\
   ctype/__iswcsym.c \

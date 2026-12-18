@@ -25,7 +25,11 @@
  * - crtdll.dll on Windows NT 3.1/3.5 and Win9x
  * - msvcrt10.dll
  *
- * Additionally, pre-msvcr71 `_itow` crashes when its `radix` argument is 2.
+ * Additionally, pre-msvcr71 and pre-win2003 `_itow` causes stack overflow
+ * and crashes when its `radix` argument is less than 4. This is because it
+ * internally uses temporary 20-byte long buffer allocated on the stack for
+ * calling `_itoa` and output for `radix` argument with 2 can produce up to
+ * the 40 bytes. `_ltow` does not have this problem.
  *
  * The 64-bit variants are missing in:
  *
