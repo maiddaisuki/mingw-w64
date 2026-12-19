@@ -553,8 +553,8 @@ _CRTIMP int __cdecl _atoi_l (const char *, _locale_t);
 _CRTIMP long __cdecl _atol_l (const char *, _locale_t);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64_l (const char *, _locale_t);
 
-_CRTIMP long __cdecl _strtol_l (const char *__restrict__, char **__restrict__, int, _locale_t);
-_CRTIMP unsigned long __cdecl _strtoul_l (const char *__restrict__, char **__restrict__, int, _locale_t);
+_CRTIMP long __cdecl _strtol_l (const char *, char **, int, _locale_t);
+_CRTIMP unsigned long __cdecl _strtoul_l (const char *, char **, int, _locale_t);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64_l (const char *, char **, int, _locale_t);
 __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64_l (const char *, char **, int, _locale_t);
 #endif
