@@ -8,4 +8,6 @@
 #define STR10TOINT_IMPL_TYPE     long
 #define STR10TOINT_IMPL_CHARTYPE wchar_t
 #define STR10TOINT_IMPL_STRTOINT wcstol
+#define STR10TOINT_IMPL_ALIAS      _wtoi
+#define STR10TOINT_IMPL_ALIAS_TYPE int
 #include "str10toint-impl.c"

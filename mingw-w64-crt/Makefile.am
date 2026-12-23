@@ -950,7 +950,6 @@ src_pre_msvcrt20=\
   stdio/iob_func.c \
   stdlib/_ltow.c \
   stdlib/_ultow.c \
-  stdlib/_wtoi.c \
   stdlib/_wtol.c
 
 src_pre_msvcrt40=\
