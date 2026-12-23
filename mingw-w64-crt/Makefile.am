@@ -659,6 +659,7 @@ src_msvcrt32=\
   stdlib/_strtoui64.c \
   stdlib/_wcstoi64.c \
   stdlib/_wcstoui64.c \
+  stdlib/_wtoi64_via_scanf.c \
   string/msvcr80pre_wcstok.c
 
 # Files included in libmsvcrt-os.a (for msvcrt.dll) on x86_64
@@ -1211,7 +1212,8 @@ src_msvcrtd=\
   locale/___lc_codepage_func.c \
   locale/___lc_handle_func.c \
   misc/msvcrt__getmainargs.c \
-  misc/msvcrt__wgetmainargs.c
+  misc/msvcrt__wgetmainargs.c \
+  stdlib/_wtoi64_via_scanf.c
 
 src_msvcr70=\
   $(src_pre_msvcr71) \

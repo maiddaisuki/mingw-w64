@@ -929,7 +929,7 @@ _wsystem
 _wtempnam
 _wtmpnam
 _wtoi
-_wtoi64
+F_NON_I386(_wtoi64) ; replaced by emu on i386, CRT version produces incorrect results
 _wtol
 _wunlink
 _wutime

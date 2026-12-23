@@ -641,7 +641,7 @@ _wsystem
 _wtempnam
 _wtmpnam
 _wtoi
-_wtoi64
+; _wtoi64 ; replaced by emu, CRT version produces incorrect results
 _wtol
 _wunlink
 _wutime
