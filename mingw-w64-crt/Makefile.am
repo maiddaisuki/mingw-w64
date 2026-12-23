@@ -948,8 +948,10 @@ src_pre_msvcrt20=\
   stdio/fgetws.c \
   stdio/fputws.c \
   stdio/iob_func.c \
+  stdlib/_atoi64.c \
   stdlib/_ltow.c \
   stdlib/_ultow.c \
+  stdlib/_wtoi64.c \
   stdlib/_wtol.c
 
 src_pre_msvcrt40=\
@@ -975,10 +977,8 @@ src_pre_msvcrt60=\
   misc/__badioinfo.c \
   misc/__p__osplatform_emul.c \
   stdio/mingw_dummy__lock.c \
-  stdlib/_atoi64.c \
   stdlib/_ui64toa.c \
-  stdlib/_ui64tow.c \
-  stdlib/_wtoi64.c
+  stdlib/_ui64tow.c
 
 src_pre_msvcr70=\
   ctype/__pctype_func.c \
@@ -1180,7 +1180,9 @@ src_msvcrt20=\
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
   misc/msvcrt20__getmainargs.c \
-  misc/msvcrt20__wgetmainargs.c
+  misc/msvcrt20__wgetmainargs.c \
+  stdlib/_atoi64_via_scanf.c \
+  stdlib/_wtoi64_via_scanf.c
 
 src_msvcrt40=\
   $(src_pre_msvcrt60) \
@@ -1193,7 +1195,9 @@ src_msvcrt40=\
   $(src_pre_msvcr110) \
   $(src_pre_msvcr120) \
   misc/msvcrt__getmainargs.c \
-  misc/msvcrt__wgetmainargs.c
+  misc/msvcrt__wgetmainargs.c \
+  stdlib/_atoi64_via_scanf.c \
+  stdlib/_wtoi64_via_scanf.c
 
 src_msvcrtd=\
   $(src_pre_msvcr70) \

@@ -5,6 +5,7 @@
  */
 
 #include <stdlib.h>
+#include <stdio.h>
 
 /**
  * This file contains common implementation for the following functions:
@@ -34,6 +35,10 @@
  * - STR10TOINT_IMPL_CHARTYPE: character type function operates on, e.g. `char`
  * - STR10TOINT_IMPL_STRTOINT: conversion function to use, e.g. `_strtoi64`
  *
+ * Instead of STR10TOINT_IMPL_STRTOINT it is possible to define:
+ * - STR10TOINT_IMPL_SSCANF_FUNC: sscanf function which can parse TYPE
+ * - STR10TOINT_IMPL_SSCANF_FMT: format string for TYPE
+ *
  * Additionally, the following macros can be defined:
  *
  * STR10TOINT_IMPL_ALIAS: define an alias with given name
@@ -52,12 +57,18 @@
 #error STR10TOINT_IMPL_CHARTYPE must be defined before including str10toint-impl.c
 #endif
 
-#ifndef STR10TOINT_IMPL_STRTOINT
-#error STR10TOINT_IMPL_STRTOINT must be defined before including str10toint-impl.c
+#if !defined(STR10TOINT_IMPL_STRTOINT) && !(defined(STR10TOINT_IMPL_SSCANF_FUNC) && defined(STR10TOINT_IMPL_SSCANF_FMT))
+#error STR10TOINT_IMPL_STRTOINT or STR10TOINT_IMPL_SSCANF_* must be defined before including str10toint-impl.c
 #endif
 
 STR10TOINT_IMPL_TYPE __cdecl STR10TOINT_IMPL_FUNCNAME (const STR10TOINT_IMPL_CHARTYPE *str) {
+#ifdef STR10TOINT_IMPL_STRTOINT
   return STR10TOINT_IMPL_STRTOINT (str, NULL, 10);
+#else
+  STR10TOINT_IMPL_TYPE ret = 0;
+  STR10TOINT_IMPL_SSCANF_FUNC (str, STR10TOINT_IMPL_SSCANF_FMT, &ret);
+  return ret;
+#endif
 }
 
 /**
