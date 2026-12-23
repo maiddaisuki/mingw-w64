@@ -53,6 +53,9 @@
  * - INTTOSTR_IMPL_WIDE: must be defined when implementing wide variants
  * - INTTOSTR_IMPL_ALIAS: define an alias with given name
  * - INTTOSTR_IMPL_ALIAS_TYPE: type used by the alias
+ *
+ * If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UNSIGNED_CALL
+ * must be defined.
  */
 
 #ifndef INTTOSTR_IMPL_FUNCNAME
@@ -67,10 +70,8 @@
 #error INTTOSTR_IMPL_TYPE_MAX must be defined before including inttostr-impl.c
 #endif
 
-#ifdef INTTOSTR_IMPL_SIGNED
-#define INTTOSTR_IMPL_UNSIGNED unsigned
-#else
-#define INTTOSTR_IMPL_UNSIGNED
+#if defined(INTTOSTR_IMPL_SIGNED) && !defined(INTTOSTR_IMPL_UNSIGNED_CALL)
+#error If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UNSIGNED_CALL must be defined before including inttostr-impl.c
 #endif
 
 #ifdef INTTOSTR_IMPL_WIDE
@@ -80,6 +81,8 @@
 #define INTTOSTR_IMPL_CHARTYPE char
 #define INTTOSTR_IMPL_CHAR(c)  c
 #endif
+
+#ifndef INTTOSTR_IMPL_SIGNED
 
 static INTTOSTR_IMPL_CHARTYPE digits[36] = {
   INTTOSTR_IMPL_CHAR ('0'),
@@ -120,8 +123,19 @@ static INTTOSTR_IMPL_CHARTYPE digits[36] = {
   INTTOSTR_IMPL_CHAR ('z'),
 };
 
-static void unsigned_to_string (INTTOSTR_IMPL_UNSIGNED INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, unsigned radix) {
+INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, int signed_radix) {
   size_t i = 0;
+
+  /**
+   * Valid values for `radix` are [2,36].
+   *
+   * NOTE: CRT versions appear to proceed even with invalid `radix` value;
+   *   produced strings appear to contain code point outside of ASCII range.
+   */
+  unsigned radix = (unsigned) signed_radix;
+  if (!(radix >= 2 && radix <= 36)) {
+    radix = 10;
+  }
 
   do {
     dest[i++] = digits[value % radix];
@@ -138,16 +152,19 @@ static void unsigned_to_string (INTTOSTR_IMPL_UNSIGNED INTTOSTR_IMPL_TYPE value,
   }
 
   dest[i] = INTTOSTR_IMPL_CHAR ('\0');
+  return dest;
 }
 
-#ifdef INTTOSTR_IMPL_SIGNED
-static void signed_to_string (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, unsigned radix) {
-  const INTTOSTR_IMPL_UNSIGNED INTTOSTR_IMPL_TYPE signed_value_max = INTTOSTR_IMPL_TYPE_MAX;
+#else
+
+INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, int radix) {
+  INTTOSTR_IMPL_CHARTYPE *ret = dest;
+
   /**
    * For any `radix` other than 10, `value` is always interpreted as an
    * unsigned value regardless of its real type.
    */
-  INTTOSTR_IMPL_UNSIGNED INTTOSTR_IMPL_TYPE unsigned_value = (INTTOSTR_IMPL_UNSIGNED INTTOSTR_IMPL_TYPE) value;
+  unsigned INTTOSTR_IMPL_TYPE unsigned_value = (unsigned INTTOSTR_IMPL_TYPE) value;
 
   /**
    * The minus sign is only written to `dest` when `radix` is 10.
@@ -160,32 +177,15 @@ static void signed_to_string (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *
      * arithmetic allows to avoid signed overflow for the minimal value of
      * `INTTOSTR_IMPL_TYPE`.
      */
+    const unsigned INTTOSTR_IMPL_TYPE signed_value_max = INTTOSTR_IMPL_TYPE_MAX;
     unsigned_value = signed_value_max - (unsigned_value & signed_value_max) + 1U;
   }
 
-  unsigned_to_string (unsigned_value, dest, radix);
+  INTTOSTR_IMPL_UNSIGNED_CALL (unsigned_value, dest, radix);
+  return ret;
 }
+
 #endif
-
-INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, int radix) {
-  /**
-   * Valid values for `radix` are [2,36].
-   *
-   * NOTE: CRT versions appear to proceed even with invalid `radix` value;
-   *   produced strings appear to contain code point outside of ASCII range.
-   */
-  if (!(radix >= 2 && radix <= 36)) {
-    radix = 10;
-  }
-
-#ifdef INTTOSTR_IMPL_SIGNED
-  signed_to_string (value, dest, (unsigned) radix);
-#else
-  unsigned_to_string (value, dest, (unsigned) radix);
-#endif
-
-  return dest;
-}
 
 INTTOSTR_IMPL_CHARTYPE *(__cdecl *__MINGW_IMP_SYMBOL (INTTOSTR_IMPL_FUNCNAME)) (INTTOSTR_IMPL_TYPE, INTTOSTR_IMPL_CHARTYPE *, int) = INTTOSTR_IMPL_FUNCNAME;
 
