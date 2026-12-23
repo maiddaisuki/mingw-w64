@@ -56,7 +56,7 @@ int main (void) {
     /**
      * Convert `in` to string.
      */
-    INTTOSTR_TEST_FUNC (in, out, radix);
+    assert (INTTOSTR_TEST_FUNC (in, out, radix) == out);
 
     /**
      * Convert string back to number.

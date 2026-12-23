@@ -47,7 +47,7 @@ int main (void) {
       in = STR10TOINT_TEST_TYPE_MAX;
     }
 
-    STR10TOINT_TEST_INTTOSTR (in, str, 10);
+    assert (STR10TOINT_TEST_INTTOSTR (in, str, 10) == str);
     STR10TOINT_TEST_CHARTYPE *ptr = NULL;
 
     STR10TOINT_TEST_TYPE value1 = STR10TOINT_TEST_FUNCNAME (str);
