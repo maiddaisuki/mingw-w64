@@ -10,6 +10,9 @@
 #define INTTOSTR_IMPL_SIGNED
 #define INTTOSTR_IMPL_UNSIGNED_CALL _ultow
 #define INTTOSTR_IMPL_WIDE
+/**
+ * Define `_itow` as an ailas for `_ltow`.
+ */
 #define INTTOSTR_IMPL_ALIAS      _itow
 #define INTTOSTR_IMPL_ALIAS_TYPE int
 #include "inttostr-impl.c"
