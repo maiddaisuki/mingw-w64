@@ -70,10 +70,6 @@
 #error INTTOSTR_IMPL_TYPE_MAX must be defined before including inttostr-impl.c
 #endif
 
-#if defined(INTTOSTR_IMPL_SIGNED) && !defined(INTTOSTR_IMPL_UINTTOSTR)
-#error If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UINTTOSTR must be defined before including inttostr-impl.c
-#endif
-
 #ifdef INTTOSTR_IMPL_WIDE
 #define INTTOSTR_IMPL_CHARTYPE wchar_t
 #define INTTOSTR_IMPL_CHAR(c)  L ## c
@@ -156,6 +152,10 @@ INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value
 }
 
 #else
+
+#ifndef INTTOSTR_IMPL_UINTTOSTR
+#error If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UINTTOSTR must be defined before including inttostr-impl.c
+#endif
 
 INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value, INTTOSTR_IMPL_CHARTYPE *dest, int radix) {
   INTTOSTR_IMPL_CHARTYPE *ret = dest;
