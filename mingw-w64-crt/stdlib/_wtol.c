@@ -8,6 +8,9 @@
 #define STR10TOINT_IMPL_TYPE     long
 #define STR10TOINT_IMPL_CHARTYPE wchar_t
 #define STR10TOINT_IMPL_STRTOINT wcstol
+/**
+ * Define `_wtoi` as an ailas for `_wtol`.
+ */
 #define STR10TOINT_IMPL_ALIAS      _wtoi
 #define STR10TOINT_IMPL_ALIAS_TYPE int
 #include "str10toint-impl.c"
