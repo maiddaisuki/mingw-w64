@@ -4,6 +4,9 @@
  * No warranty is given; refer to the file DISCLAIMER.PD within this package.
  */
 
+/* Internal headers */
+#include "internal.h"
+
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -87,8 +90,10 @@ STR10TOINT_IMPL_TYPE (__cdecl *__MINGW_IMP_SYMBOL (STR10TOINT_IMPL_FUNCNAME)) (c
 /**
  * Alias for the plain symbol.
  */
+PRAGMA_DIAGNOSTIC_IGNORED_ATTRIBUTE_ALIAS_BEGIN
 __attribute__ ((alias (__MINGW64_STRINGIFY (STR10TOINT_IMPL_FUNCNAME))))
 STR10TOINT_IMPL_ALIAS_TYPE __cdecl STR10TOINT_IMPL_ALIAS (const STR10TOINT_IMPL_CHARTYPE *);
+PRAGMA_DIAGNOSTIC_IGNORED_ATTRIBUTE_ALIAS_END
 
 /**
  * Alias for the import symbol.
