@@ -8,5 +8,5 @@
 #define INTTOSTR_IMPL_TYPE     __int64
 #define INTTOSTR_IMPL_TYPE_MAX _I64_MAX
 #define INTTOSTR_IMPL_SIGNED
-#define INTTOSTR_IMPL_UNSIGNED_CALL _ui64toa
+#define INTTOSTR_IMPL_UINTTOSTR _ui64toa
 #include "inttostr-impl.c"

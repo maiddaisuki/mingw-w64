@@ -8,7 +8,7 @@
 #define INTTOSTR_IMPL_TYPE     long
 #define INTTOSTR_IMPL_TYPE_MAX LONG_MAX
 #define INTTOSTR_IMPL_SIGNED
-#define INTTOSTR_IMPL_UNSIGNED_CALL _ultow
+#define INTTOSTR_IMPL_UINTTOSTR _ultow
 #define INTTOSTR_IMPL_WIDE
 /**
  * Define `_itow` as an ailas for `_ltow`.

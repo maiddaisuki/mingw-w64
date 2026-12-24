@@ -54,7 +54,7 @@
  * - INTTOSTR_IMPL_ALIAS: define an alias with given name
  * - INTTOSTR_IMPL_ALIAS_TYPE: type used by the alias
  *
- * If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UNSIGNED_CALL
+ * If `INTTOSTR_IMPL_SIGNED` is defined then also `INTTOSTR_IMPL_UINTTOSTR`
  * must be defined.
  */
 
@@ -70,8 +70,8 @@
 #error INTTOSTR_IMPL_TYPE_MAX must be defined before including inttostr-impl.c
 #endif
 
-#if defined(INTTOSTR_IMPL_SIGNED) && !defined(INTTOSTR_IMPL_UNSIGNED_CALL)
-#error If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UNSIGNED_CALL must be defined before including inttostr-impl.c
+#if defined(INTTOSTR_IMPL_SIGNED) && !defined(INTTOSTR_IMPL_UINTTOSTR)
+#error If INTTOSTR_IMPL_SIGNED is defined then also INTTOSTR_IMPL_UINTTOSTR must be defined before including inttostr-impl.c
 #endif
 
 #ifdef INTTOSTR_IMPL_WIDE
@@ -181,7 +181,7 @@ INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_FUNCNAME (INTTOSTR_IMPL_TYPE value
     unsigned_value = signed_value_max - (unsigned_value & signed_value_max) + 1U;
   }
 
-  INTTOSTR_IMPL_UNSIGNED_CALL (unsigned_value, dest, radix);
+  INTTOSTR_IMPL_UINTTOSTR (unsigned_value, dest, radix);
   return ret;
 }
 
