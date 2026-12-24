@@ -6,6 +6,7 @@
 
 #include <limits.h>
 #include <stdlib.h>
+#include "internal.h"
 
 /**
  * File Summary:
@@ -200,8 +201,10 @@ INTTOSTR_IMPL_CHARTYPE *(__cdecl *__MINGW_IMP_SYMBOL (INTTOSTR_IMPL_FUNCNAME)) (
 /**
  * Alias for the plain symbol.
  */
+PRAGMA_DIAGNOSTIC_IGNORED_ATTRIBUTE_ALIAS_BEGIN
 __attribute__ ((alias (__MINGW64_STRINGIFY (INTTOSTR_IMPL_FUNCNAME))))
 INTTOSTR_IMPL_CHARTYPE *__cdecl INTTOSTR_IMPL_ALIAS (INTTOSTR_IMPL_ALIAS_TYPE, INTTOSTR_IMPL_CHARTYPE *, int);
+PRAGMA_DIAGNOSTIC_IGNORED_ATTRIBUTE_ALIAS_END
 
 /**
  * Alias for the import symbol.
